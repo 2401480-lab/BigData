@@ -1,18 +1,17 @@
 """Gold 등급 출처별 원본 4개(다나와·Zooplus·Pets at Home·PetSmart)를 통합 스키마에 맞춰 하나로 합친다.
 
-스키마는 schema.py가 project/md/gold_unified_schema.md의 '10. 스키마 정의' 표에서 읽는다.
+스키마(열 이름·순서·타입)는 schema.py가 data/00_reference/schema.csv에서 읽는다.
 이 파일은 원본 컬럼을 스키마 속성에 채우는 변환 규칙만 갖고, 저장 전에 결과가 스키마와 맞는지 검사한다.
 
-입력: data/raw/ (원천), data/interim/ (원천을 손본 danawa_.csv·zooplus_dog_food.csv), data/reference/ (사전)
-산출물 (data/processed/):
+입력: data/01_raw/ (원천), data/02_interim/ (원천을 손본 danawa_.csv·zooplus_dog_food.csv), data/00_reference/ (사전·스키마)
+산출물 (data/03_processed/):
   - gold_unified.csv          통합 데이터 (한 행 = 상품 1개)
-  - schema_dictionary.csv     스키마 표의 자동 생성 사본 (schema.py)
   - unit_conversion_log.csv   값이 바뀌거나 무효 처리된 환산 내역 (행 단위)
 
 원칙: 원본 파일은 수정하지 않는다. 환산은 근거 규칙을 로그로 남기고, 근거 없이 고칠 수 없는 값은
-삭제하지 않고 NULL + 품질플래그로 표시한다 (project/md/data_integration_rules.md).
+삭제하지 않고 NULL + 품질플래그로 표시한다.
 
-실행: python project/scripts/gold_unified/build_dataset.py
+실행: python project/preprocessing/build_dataset.py
 """
 import re
 from pathlib import Path
@@ -20,15 +19,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from schema import load_schema, validate_dataset, write_dictionary
+from schema import load_schema, validate_dataset
 
-PROJECT = Path(__file__).resolve().parents[2]
-RAW = PROJECT / "data/raw"
-INTERIM = PROJECT / "data/interim"
+PROJECT = Path(__file__).resolve().parents[1]
+RAW = PROJECT / "data/01_raw"
+INTERIM = PROJECT / "data/02_interim"
 PETSMART_SKU = RAW / "petsmart_dryfood_sku.csv"
 DANAWA_RAW = RAW / "danawa_dogfood.csv"  # danawa_.csv에 없는 상품URL 복원용
-CATEGORY_DICT = PROJECT / "data/reference/기능카테고리사전.csv"  # 기능_원문 → 표준 카테고리
-OUT = PROJECT / "data/processed"
+CATEGORY_DICT = PROJECT / "data/00_reference/기능카테고리사전.csv"  # 기능_원문 → 표준 카테고리
+OUT = PROJECT / "data/03_processed"
 
 LB_TO_KG = 0.45359237
 OZ_TO_KG = 0.028349523125
@@ -36,7 +35,7 @@ G_PER_LB = 453.59237
 KJ_PER_KCAL = 4.184
 PCT_TO_MG_KG = 10_000  # 1% = 10 g/kg = 10,000 mg/kg
 
-# 통합 스키마(속성명·순서·타입)는 schema.py가 md 표에서 읽는다. 여기서는 정의하지 않는다.
+# 통합 스키마(속성명·순서·타입)는 schema.py가 schema.csv에서 읽는다. 여기서는 정의하지 않는다.
 SCHEMA = load_schema()
 COLUMNS = [a.name for a in SCHEMA]
 
@@ -552,7 +551,6 @@ def main():
     gold.to_csv(OUT / "gold_unified.csv", index=False, encoding="utf-8-sig")
     labels = long_labels(gold)
     labels.to_csv(OUT / "gold_labels_long.csv", index=False, encoding="utf-8-sig")
-    write_dictionary(SCHEMA, OUT / "schema_dictionary.csv")
     log_df = pd.DataFrame(LOG)
     log_df.to_csv(OUT / "unit_conversion_log.csv", index=False, encoding="utf-8-sig")
 

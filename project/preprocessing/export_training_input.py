@@ -1,4 +1,4 @@
-"""gold_unified.csv에서 학습 입력에 쓸 9개 속성만 떼어 project/data/model_input/에 저장한다.
+"""gold_unified.csv에서 학습 입력에 쓸 9개 속성만 떼어 project/data/04_model_input/model_dataset.csv로 저장한다.
 
 학습카테고리가 없는 상품(정답 없음), 중복 상품, 이상치 상품, 사료형태가 복수값(예: 건식|동결건조)인 상품은 뺀다.
 중복 상품은 두 가지다.
@@ -9,15 +9,15 @@
 - 건물기준 조단백·조지방·조섬유·조회분의 합이 100%를 넘음 (고형분의 일부이므로 100%를 넘을 수 없다)
 - 사료형태와 수분이 맞지 않음 (품질플래그 사료형태_수분불일치: 건식인데 수분 > 40%, 습식인데 수분 < 40%)
 
-실행: python project/scripts/gold_unified/export_training_input.py (build_dataset.py 실행 뒤)
+실행: python project/preprocessing/export_training_input.py (build_dataset.py 실행 뒤)
 """
 from pathlib import Path
 
 import pandas as pd
 
-PROJECT = Path(__file__).resolve().parents[2]
-SOURCE = PROJECT / "data/processed/gold_unified.csv"
-OUT = PROJECT / "data/model_input/gold_training_input.csv"
+PROJECT = Path(__file__).resolve().parents[1]
+SOURCE = PROJECT / "data/03_processed/gold_unified.csv"
+OUT = PROJECT / "data/04_model_input/model_dataset.csv"
 DM_COLUMNS = ["건물기준_조단백_pct", "건물기준_조지방_pct", "건물기준_조섬유_pct", "건물기준_조회분_pct"]
 COLUMNS = ["출처", "상품ID", "상품명", *DM_COLUMNS, "사료형태", "학습카테고리"]
 # 용량·수량 표기: "1.5kg", "(400g)", "130ml", "2.26 kg x 2개" 등

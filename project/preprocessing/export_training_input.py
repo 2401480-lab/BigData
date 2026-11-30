@@ -1,4 +1,9 @@
-"""gold_unified.csv에서 학습 입력에 쓸 9개 속성만 떼어 project/data/04_model_input/model_dataset.csv로 저장한다.
+"""gold_unified.csv에서 학습 입력에 쓸 속성만 떼고, additional_sources.csv(추가 출처)와 합쳐
+project/data/04_model_input/model_dataset.csv로 저장한다.
+
+저장 형식 (additional_sources.csv와 같은 형식):
+- 사료형태: 1 = 건식(건식·동결건조), 0 = 그 외(습식·반건조·토퍼·냉동), 빈칸 = 원본에 없음
+- Y: 학습카테고리를 카테고리별 0/1 열(is_<카테고리>)로 펼친다
 
 학습카테고리가 없는 상품(정답 없음), 중복 상품, 이상치 상품, 사료형태가 복수값(예: 건식|동결건조)인 상품은 뺀다.
 중복 상품은 두 가지다.
@@ -17,9 +22,13 @@ import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[1]
 SOURCE = PROJECT / "data/03_processed/gold_unified.csv"
+ADDITIONAL = PROJECT / "data/03_processed/additional_sources.csv"  # 이미 아래 형식으로 정리된 추가 출처
 OUT = PROJECT / "data/04_model_input/model_dataset.csv"
 DM_COLUMNS = ["건물기준_조단백_pct", "건물기준_조지방_pct", "건물기준_조섬유_pct", "건물기준_조회분_pct"]
 COLUMNS = ["출처", "상품ID", "상품명", *DM_COLUMNS, "사료형태", "학습카테고리"]
+CATEGORIES = ["digestive", "skin_coat", "joint_bone", "weight_management", "immune",
+              "dental_oral", "renal_urinary", "vision", "heart"]
+DRY_FORMS = {"건식", "동결건조"}
 # 용량·수량 표기: "1.5kg", "(400g)", "130ml", "2.26 kg x 2개" 등
 SIZE = r"\s*\(?\d+(?:\.\d+)?\s*(?:kg|g|ml|m|lb|lbs|oz)\b\)?(?:\s*[xX×*]\s*\d+\s*(?:개|팩|ea)?)?"
 
@@ -33,6 +42,19 @@ def is_outlier(df):
     dm_sum_over = df[DM_COLUMNS].sum(axis=1, min_count=1) > 100
     form_moisture = df["품질플래그"].fillna("").str.contains("사료형태_수분불일치", regex=False)
     return dm_sum_over | form_moisture
+
+
+def to_model_format(df):
+    """사료형태를 건식 1/0으로, 학습카테고리를 카테고리별 0/1 열로 바꾼다."""
+    labels = df["학습카테고리"].str.split("|")
+    unknown = set(labels.explode()) - set(CATEGORIES)
+    if unknown:
+        raise ValueError(f"CATEGORIES에 없는 학습카테고리: {unknown}")
+    out = df.drop(columns="학습카테고리").copy()
+    out["사료형태"] = df["사료형태"].map(lambda v: pd.NA if pd.isna(v) else int(v in DRY_FORMS)).astype("Int64")
+    for c in CATEGORIES:
+        out[f"is_{c}"] = labels.map(lambda l: int(c in l))
+    return out
 
 
 def main():
@@ -49,7 +71,12 @@ def main():
     gold = gold[~gold["사료형태"].str.contains("|", regex=False, na=False)]
     print(f"Gold {n0:,}행 → 학습카테고리 없음 {n0 - n1:,}행, 출처 표시 중복 {n1 - n2:,}행, "
           f"용량 변형 중복 {n2 - n3:,}행, 이상치 {n3 - n4:,}행, 사료형태 복수값 {n4 - len(gold):,}행 제외")
-    gold = gold[COLUMNS]
+    gold = to_model_format(gold[COLUMNS])
+    extra = pd.read_csv(ADDITIONAL, encoding="utf-8-sig", dtype={"상품ID": str})
+    if list(extra.columns) != list(gold.columns):
+        raise ValueError(f"additional_sources.csv 열이 다르다: {list(extra.columns)}")
+    print(f"추가 출처 {len(extra):,}행 합침 ({', '.join(extra['출처'].unique())})")
+    gold = pd.concat([gold, extra], ignore_index=True)
     if gold.duplicated(["출처", "상품ID"]).any():
         raise ValueError("출처 + 상품ID가 중복된다")
     OUT.parent.mkdir(exist_ok=True)

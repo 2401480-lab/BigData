@@ -1,14 +1,28 @@
-# 기능 카테고리 분류용 원본 데이터셋 등급
+# data 폴더 구조와 원본 데이터셋 등급
 
-이 폴더는 행 단위 학습 후보가 아니라 **원본 데이터셋 단위**로 분류한 구조다. 원본 파일 전체를 복제해 둔 것이며, Gold 파일끼리 스키마 정렬·정제·전처리·통합을 먼저 수행한다.
+폴더는 **가공 단계**로 나눈다. Gold·Silver·Unlabeled 등급은 폴더가 아니라 `reference/dataset_tier_manifest.csv`의 `tier` 열로 관리한다.
 
-## 폴더 의미
+## 폴더 구조
 
-| 폴더 | 의미 | 현재 사용 단계 |
+| 폴더 | 내용 | 만드는 곳 |
 | --- | --- | --- |
-| `gold/` | 기능 카테고리 라벨과 모델 입력 피처가 함께 있어 1차 학습 데이터셋 구축에 적합한 원본 | 먼저 스키마 통합 후 학습·검증·테스트 데이터셋 생성 |
-| `silver/` | 기능 라벨은 있으나 규모·범위·품질 제약이 있어 Gold 모델 구축 뒤 보조 학습 또는 외부 검증에 쓰는 원본 | Gold 기준 모델 이후 사용 |
-| `unlabeled/` | 기능 카테고리 정답이 없거나, 중복 옵션·범위 불확실성 때문에 독립 학습셋으로 적합하지 않은 원본 | 모델 예측, 피처 보강, 범위 판정, 옵션 정보 보완에 사용 |
+| `raw/` | 수집한 원천 파일 9개. 수정하지 않는다 | 수집 |
+| `interim/` | 원천을 손본 버전: `danawa_.csv`(다나와 상세정보 파싱본), `zooplus_dog_food.csv`(원문 공백 정리본) | 수작업 |
+| `processed/` | Gold 4개 출처의 통합 결과 (`gold_unified.csv`, `gold_labels_long.csv`, `unified_all.csv`, `unit_conversion_log.csv`, `schema_dictionary.csv`) | `scripts/gold_unified/build_dataset.py` |
+| `reference/` | 규칙·메타 파일: `기능카테고리사전.csv`, `dataset_tier_manifest.csv` | 수작업 |
+| `model_input/` | 모델 학습에 바로 넣는 입력 `gold_training_input.csv`와 그 메타데이터 | `scripts/gold_unified/export_training_input.py` |
+
+모델 결과(성능 지표, 예측값)는 `project/result/`에 둔다.
+
+Gold 4개 출처가 읽는 파일: 다나와 `interim/danawa_.csv`(+ `raw/danawa_dogfood.csv`의 상품URL), Zooplus `interim/zooplus_dog_food.csv`, Pets at Home `raw/petsathome_dog_food.csv`, PetSmart `raw/petsmart_dryfood_product.csv`(+ `raw/petsmart_dryfood_sku.csv`).
+
+## 등급 의미
+
+| 등급 | 의미 | 현재 사용 단계 |
+| --- | --- | --- |
+| Gold | 기능 카테고리 라벨과 모델 입력 피처가 함께 있어 1차 학습 데이터셋 구축에 적합한 원본 | 먼저 스키마 통합 후 학습·검증·테스트 데이터셋 생성 |
+| Silver | 기능 라벨은 있으나 규모·범위·품질 제약이 있어 Gold 모델 구축 뒤 보조 학습 또는 외부 검증에 쓰는 원본 | Gold 기준 모델 이후 사용 |
+| Unlabeled | 기능 카테고리 정답이 없거나, 중복 옵션·범위 불확실성 때문에 독립 학습셋으로 적합하지 않은 원본 | 모델 예측, 피처 보강, 범위 판정, 옵션 정보 보완에 사용 |
 
 ## Gold 데이터셋
 

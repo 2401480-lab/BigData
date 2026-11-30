@@ -1,7 +1,7 @@
 # Gold 통합 스키마
 
 작성일: 2026-11-02  
-대상: `data/model_datasets/gold/`의 출처별 원본 4개  
+대상: Gold 등급 출처별 원본 4개 (`data/raw/`, 다나와·Zooplus는 손본 버전인 `data/interim/`)  
 스크립트: `scripts/gold_unified/schema.py`(스키마), `scripts/gold_unified/build_dataset.py`(통합 데이터)
 
 ## 1. 개요
@@ -12,16 +12,16 @@
 
 | 산출물 | 경로 | 내용 |
 | --- | --- | --- |
-| **Gold 통합 데이터** | `data/model_datasets/unified/gold_unified.csv` | 4,669행 × 81열. 아래 Gold 기준을 통과한 상품만 |
-| **Gold 학습 라벨 (장형)** | `data/model_datasets/unified/gold_labels_long.csv` | 6,188행 × 3열 (`출처`, `상품ID`, `학습카테고리`). `학습카테고리`의 `\|` 복수값을 상품-카테고리 1쌍 = 1행으로 펼친 제1정규형. 키는 세 열 전체이고, `출처 + 상품ID`로 `gold_unified.csv`와 조인한다. 학습카테고리가 없는 상품 1,316개는 행이 없다. 카테고리 이름은 `기능카테고리사전.csv`를 조인한다 |
-| 전체 통합 데이터 | `data/model_datasets/unified/unified_all.csv` | 8,454행 × 81열. 라벨 유무와 무관하게 원본 4개 전체 |
-| 속성 사전 | `data/model_datasets/unified/schema_dictionary.csv` | 10절 표의 자동 생성 사본 + 병합유형 (직접 수정하지 않음) |
-| 환산 로그 | `data/model_datasets/unified/unit_conversion_log.csv` | 값이 바뀌거나 NULL 처리된 2,025건의 원값·변환값·규칙 |
+| **Gold 통합 데이터** | `data/processed/gold_unified.csv` | 4,669행 × 81열. 아래 Gold 기준을 통과한 상품만 |
+| **Gold 학습 라벨 (장형)** | `data/processed/gold_labels_long.csv` | 6,188행 × 3열 (`출처`, `상품ID`, `학습카테고리`). `학습카테고리`의 `\|` 복수값을 상품-카테고리 1쌍 = 1행으로 펼친 제1정규형. 키는 세 열 전체이고, `출처 + 상품ID`로 `gold_unified.csv`와 조인한다. 학습카테고리가 없는 상품 1,316개는 행이 없다. 카테고리 이름은 `기능카테고리사전.csv`를 조인한다 |
+| 전체 통합 데이터 | `data/processed/unified_all.csv` | 8,454행 × 81열. 라벨 유무와 무관하게 원본 4개 전체 |
+| 속성 사전 | `data/processed/schema_dictionary.csv` | 10절 표의 자동 생성 사본 + 병합유형 (직접 수정하지 않음) |
+| 환산 로그 | `data/processed/unit_conversion_log.csv` | 값이 바뀌거나 NULL 처리된 2,025건의 원값·변환값·규칙 |
 
 | 출처 | 입력 파일 | 행 수 |
 | --- | --- | ---: |
 | `zooplus` | `zooplus_dog_food.csv` | 3,551 |
-| `danawa` | `danawa_.csv` (+ `Source/danawa_dogfood.csv`의 상품URL) | 2,470 |
+| `danawa` | `danawa_.csv` (+ `raw/danawa_dogfood.csv`의 상품URL) | 2,470 |
 | `petsathome` | `petsathome_dog_food.csv` | 1,595 |
 | `petsmart` | `petsmart_dryfood_product.csv` (+ `unlabeled/petsmart_dryfood_sku.csv`의 SKU 가격·용량·URL) | 838 |
 
@@ -294,7 +294,7 @@ python project/scripts/gold_unified/build_dataset.py
 | 상품명 | 식별 | 문자열 |  | 사이트에 표시된 상품명 원문 | 상품명 | name | name | name |  |
 | 브랜드 | 식별 | 문자열 |  | 사료 브랜드 |  | brand | brand | brand |  |
 | 제조사 | 식별 | 문자열 |  | 제조·수입사 (브랜드와 다름) | 제조사 |  |  |  |  |
-| 상품URL | 식별 | 문자열 |  | 상품 상세 페이지 URL | Source/danawa_dogfood.csv 상품URL (pcode로 결합) | url | url | petsmart_dryfood_sku.csv url (첫 SKU) |  |
+| 상품URL | 식별 | 문자열 |  | 상품 상세 페이지 URL | raw/danawa_dogfood.csv 상품URL (pcode로 결합) | url | url | petsmart_dryfood_sku.csv url (첫 SKU) |  |
 | 사료형태 | 분류 | 범주(복수) |  | 표준 코드: 건식·습식·반건조·동결건조·에어드라이·화식·냉동·토퍼·간식·액상·분말 | 제형 | category + 사료형태 | category + food_format | food_type |  |
 | 사료형태_원문 | 분류 | 문자열 |  | 표준화 전 사료형태 원문 | 제형 | 사료형태 | food_format | food_type |  |
 | 형태대분류 | 분류 | 범주 |  | 사료형태를 건식·습식·반건조·미상으로 묶은 값 (습식·화식·냉동 포함 → 습식, 반건조만 → 반건조, 건식·동결건조·에어드라이·탈수건조 포함 → 건식, 토퍼만 → 습식) | (계산: 사료형태) | (계산: 사료형태) | (계산: 사료형태) | (계산: 사료형태) |  |

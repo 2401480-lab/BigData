@@ -1,4 +1,4 @@
-"""gold_unified.csv에서 학습 입력에 쓸 9개 속성만 떼어 project/result/에 저장한다.
+"""gold_unified.csv에서 학습 입력에 쓸 9개 속성만 떼어 project/data/model_input/에 저장한다.
 
 학습카테고리가 없는 상품(정답 없음), 중복 상품, 이상치 상품, 사료형태가 복수값(예: 건식|동결건조)인 상품은 뺀다.
 중복 상품은 두 가지다.
@@ -16,8 +16,8 @@ from pathlib import Path
 import pandas as pd
 
 PROJECT = Path(__file__).resolve().parents[2]
-SOURCE = PROJECT / "data/model_datasets/unified/gold_unified.csv"
-OUT = PROJECT / "result/gold_training_input.csv"
+SOURCE = PROJECT / "data/processed/gold_unified.csv"
+OUT = PROJECT / "data/model_input/gold_training_input.csv"
 DM_COLUMNS = ["건물기준_조단백_pct", "건물기준_조지방_pct", "건물기준_조섬유_pct", "건물기준_조회분_pct"]
 COLUMNS = ["출처", "상품ID", "상품명", *DM_COLUMNS, "사료형태", "학습카테고리"]
 # 용량·수량 표기: "1.5kg", "(400g)", "130ml", "2.26 kg x 2개" 등

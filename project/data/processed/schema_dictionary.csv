@@ -5,7 +5,7 @@
 상품명,식별,문자열,,사이트에 표시된 상품명 원문,전 출처 병합,상품명,name,name,name,
 브랜드,식별,문자열,,사료 브랜드,일부 출처 병합,,brand,brand,brand,
 제조사,식별,문자열,,제조·수입사 (브랜드와 다름),단일 출처,제조사,,,,
-상품URL,식별,문자열,,상품 상세 페이지 URL,전 출처 병합,Source/danawa_dogfood.csv 상품URL (pcode로 결합),url,url,petsmart_dryfood_sku.csv url (첫 SKU),
+상품URL,식별,문자열,,상품 상세 페이지 URL,전 출처 병합,raw/danawa_dogfood.csv 상품URL (pcode로 결합),url,url,petsmart_dryfood_sku.csv url (첫 SKU),
 사료형태,분류,범주(복수),,표준 코드: 건식·습식·반건조·동결건조·에어드라이·화식·냉동·토퍼·간식·액상·분말,전 출처 병합,제형,category + 사료형태,category + food_format,food_type,
 사료형태_원문,분류,문자열,,표준화 전 사료형태 원문,전 출처 병합,제형,사료형태,food_format,food_type,
 형태대분류,분류,범주,,"사료형태를 건식·습식·반건조·미상으로 묶은 값 (습식·화식·냉동 포함 → 습식, 반건조만 → 반건조, 건식·동결건조·에어드라이·탈수건조 포함 → 건식, 토퍼만 → 습식)",전 출처 병합,(계산: 사료형태),(계산: 사료형태),(계산: 사료형태),(계산: 사료형태),

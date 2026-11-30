@@ -14,7 +14,7 @@ from pandas.api import types as ptypes
 
 PROJECT = Path(__file__).resolve().parents[2]
 SCHEMA_MD = PROJECT / "md/gold_unified_schema.md"
-DICTIONARY_CSV = PROJECT / "data/model_datasets/unified/schema_dictionary.csv"
+DICTIONARY_CSV = PROJECT / "data/processed/schema_dictionary.csv"
 
 SECTION_TITLE = "## 10. 스키마 정의"
 SOURCES = ["danawa", "zooplus", "petsathome", "petsmart"]

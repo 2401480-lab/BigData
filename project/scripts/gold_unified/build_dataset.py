@@ -1,9 +1,10 @@
-"""gold 폴더의 출처별 원본 4개(다나와·Zooplus·Pets at Home·PetSmart)를 통합 스키마에 맞춰 하나로 합친다.
+"""Gold 등급 출처별 원본 4개(다나와·Zooplus·Pets at Home·PetSmart)를 통합 스키마에 맞춰 하나로 합친다.
 
 스키마는 schema.py가 project/md/gold_unified_schema.md의 '10. 스키마 정의' 표에서 읽는다.
 이 파일은 원본 컬럼을 스키마 속성에 채우는 변환 규칙만 갖고, 저장 전에 결과가 스키마와 맞는지 검사한다.
 
-산출물 (data/model_datasets/unified/):
+입력: data/raw/ (원천), data/interim/ (원천을 손본 danawa_.csv·zooplus_dog_food.csv), data/reference/ (사전)
+산출물 (data/processed/):
   - gold_unified.csv          통합 데이터 (한 행 = 상품 1개)
   - schema_dictionary.csv     스키마 표의 자동 생성 사본 (schema.py)
   - unit_conversion_log.csv   값이 바뀌거나 무효 처리된 환산 내역 (행 단위)
@@ -22,11 +23,12 @@ import pandas as pd
 from schema import load_schema, validate_dataset, write_dictionary
 
 PROJECT = Path(__file__).resolve().parents[2]
-GOLD = PROJECT / "data/model_datasets/gold"
-PETSMART_SKU = PROJECT / "data/model_datasets/unlabeled/petsmart_dryfood_sku.csv"
-DANAWA_RAW = PROJECT / "data/Source/danawa_dogfood.csv"  # danawa_.csv에 없는 상품URL 복원용
-CATEGORY_DICT = PROJECT / "data/model_datasets/기능카테고리사전.csv"  # 기능_원문 → 표준 카테고리
-OUT = PROJECT / "data/model_datasets/unified"
+RAW = PROJECT / "data/raw"
+INTERIM = PROJECT / "data/interim"
+PETSMART_SKU = RAW / "petsmart_dryfood_sku.csv"
+DANAWA_RAW = RAW / "danawa_dogfood.csv"  # danawa_.csv에 없는 상품URL 복원용
+CATEGORY_DICT = PROJECT / "data/reference/기능카테고리사전.csv"  # 기능_원문 → 표준 카테고리
+OUT = PROJECT / "data/processed"
 
 LB_TO_KG = 0.45359237
 OZ_TO_KG = 0.028349523125
@@ -164,7 +166,7 @@ def copy_nutrients(out, src, petsmart=False):
 # 출처별 변환
 # ---------------------------------------------------------------------------
 def load_danawa():
-    src = read(GOLD / "danawa_.csv")
+    src = read(INTERIM / "danawa_.csv")
     raw = read(DANAWA_RAW)[["pcode", "상품URL"]]
     src = src.merge(raw, on="pcode", how="left")
     out = blank(src, "danawa")
@@ -300,7 +302,7 @@ def convert_petsmart_unit(out, src, std, col, factors, assume):
 
 
 def load_petsmart():
-    src = read(GOLD / "petsmart_dryfood_product.csv")
+    src = read(RAW / "petsmart_dryfood_product.csv")
     sku = read(PETSMART_SKU)
     out = blank(src, "petsmart")
     out["상품ID"] = src["web_style_id"].astype(str)
@@ -536,8 +538,8 @@ def long_labels(gold):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    df = pd.concat([load_danawa(), load_eu(GOLD / "zooplus_dog_food.csv", "zooplus"),
-                    load_eu(GOLD / "petsathome_dog_food.csv", "petsathome"), load_petsmart()], ignore_index=True)
+    df = pd.concat([load_danawa(), load_eu(INTERIM / "zooplus_dog_food.csv", "zooplus"),
+                    load_eu(RAW / "petsathome_dog_food.csv", "petsathome"), load_petsmart()], ignore_index=True)
     moisture_medians = dry_matter(df)
     fix_kcal(df)
     range_flags(df)

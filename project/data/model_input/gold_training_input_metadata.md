@@ -6,7 +6,7 @@
 
 | 항목 | 내용 |
 | --- | --- |
-| 파일 | `project/result/gold_training_input.csv` |
+| 파일 | `project/data/model_input/gold_training_input.csv` |
 | 용도 | 반려견 사료의 건강기능 카테고리 멀티라벨 분류 모델의 학습 입력 |
 | 크기 | 1,876행 × 9열 |
 | 한 행 | 상품 1개 (중복·용량 변형·이상치·사료형태 복수값 제거 후) |
@@ -14,7 +14,7 @@
 | 인코딩 | UTF-8 (BOM 포함, `utf-8-sig`), 구분자 쉼표 |
 | 결측 표기 | 빈 칸 |
 | 복수값 표기 | `\|`로 연결 (`학습카테고리`만. `사료형태`는 한 셀에 한 값) |
-| 원본 | `project/data/model_datasets/unified/gold_unified.csv` (4,669행 × 81열) |
+| 원본 | `project/data/processed/gold_unified.csv` (4,669행 × 81열) |
 | 생성 스크립트 | `project/scripts/gold_unified/export_training_input.py` |
 
 ## 2. 생성 과정
@@ -107,7 +107,7 @@ python project/scripts/gold_unified/export_training_input.py
 
 ### 3.2 학습카테고리 (정답)
 
-멀티라벨이다. 상품 1개당 평균 1.84개의 카테고리가 붙어 있다. 카테고리 선정 기준은 `project/md/function_category_criteria.md`에 있고, 카테고리 이름은 `project/data/model_datasets/기능카테고리사전.csv`에 있다.
+멀티라벨이다. 상품 1개당 평균 1.84개의 카테고리가 붙어 있다. 카테고리 선정 기준은 `project/md/function_category_criteria.md`에 있고, 카테고리 이름은 `project/data/reference/기능카테고리사전.csv`에 있다.
 
 | 카테고리 | 이름 | 상품 수 | 비율 |
 | --- | --- | ---: | ---: |
@@ -152,7 +152,7 @@ python project/scripts/gold_unified/export_training_input.py
 ```python
 import pandas as pd
 
-df = pd.read_csv("project/result/gold_training_input.csv", encoding="utf-8-sig", dtype={"상품ID": str})
+df = pd.read_csv("project/data/model_input/gold_training_input.csv", encoding="utf-8-sig", dtype={"상품ID": str})
 
 # 정답: 카테고리별 0/1 열 9개 (멀티라벨)
 y = df["학습카테고리"].str.get_dummies(sep="|")

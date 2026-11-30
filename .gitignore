@@ -7,3 +7,7 @@ titanic/
 .ipynb_checkpoints/
 .vscode/
 *.log
+
+# Python bytecode
+__pycache__/
+*.pyc

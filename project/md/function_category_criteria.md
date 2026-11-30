@@ -1,8 +1,8 @@
 # 기능 카테고리 선정 기준
 
 작성일: 2026-11-03  
-대상: `data/model_datasets/unified/gold_unified.csv`의 `기능_원문`  
-매핑 사전: `data/model_datasets/기능카테고리사전.csv` (기존 `카테고리딕셔너리.csv` 대체)  
+대상: `data/processed/gold_unified.csv`의 `기능_원문`  
+매핑 사전: `data/reference/기능카테고리사전.csv` (기존 `카테고리딕셔너리.csv` 대체)  
 시각화: `EDA/gold_unified_eda.ipynb` 3절
 
 ## 1. 목적
@@ -99,7 +99,7 @@ $$n = \frac{1.96^2 \times 0.5 \times 0.5}{0.10^2} = 96.04 \;\rightarrow\; \textb
 
 | 파일 | 내용 |
 | --- | --- |
-| `data/model_datasets/기능카테고리사전.csv` | 원문 라벨 97행의 매핑. 열: `출처`, `원문라벨`, `카테고리`, `카테고리명`, `유형`, `학습채택`(adopted/held/excluded), `비고` |
+| `data/reference/기능카테고리사전.csv` | 원문 라벨 97행의 매핑. 열: `출처`, `원문라벨`, `카테고리`, `카테고리명`, `유형`, `학습채택`(adopted/held/excluded), `비고` |
 | `gold_unified.csv`, `unified_all.csv`의 `기능카테고리` | 상품의 건강기능 카테고리 전체 (채택·보류) |
 | 같은 파일의 `학습카테고리` | 그중 채택 9개만. 모델의 정답 라벨 |
 

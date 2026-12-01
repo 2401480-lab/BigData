@@ -79,6 +79,9 @@ def main():
     gold = pd.concat([gold, extra], ignore_index=True)
     if gold.duplicated(["출처", "상품ID"]).any():
         raise ValueError("출처 + 상품ID가 중복된다")
+    n5 = len(gold)
+    gold = gold.dropna(subset=DM_COLUMNS).reset_index(drop=True)  # 성분 4개 중 하나라도 없으면 제외
+    print(f"건물기준 성분(조단백·조지방·조섬유·조회분) 결측 {n5 - len(gold):,}행 제외")
     OUT.parent.mkdir(exist_ok=True)
     gold.to_csv(OUT, index=False, encoding="utf-8-sig")
     print(f"{len(gold):,}행 × {gold.shape[1]}열 → {OUT.relative_to(PROJECT)}")

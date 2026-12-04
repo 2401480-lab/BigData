@@ -82,6 +82,9 @@ def main():
     n5 = len(gold)
     gold = gold.dropna(subset=DM_COLUMNS).reset_index(drop=True)  # 성분 4개 중 하나라도 없으면 제외
     print(f"건물기준 성분(조단백·조지방·조섬유·조회분) 결측 {n5 - len(gold):,}행 제외")
+    n6 = len(gold)
+    gold = gold.dropna(subset=["사료형태"]).reset_index(drop=True)  # 제형 정보가 없는 행 제외
+    print(f"사료형태(제형) 결측 {n6 - len(gold):,}행 제외")
     OUT.parent.mkdir(exist_ok=True)
     gold.to_csv(OUT, index=False, encoding="utf-8-sig")
     print(f"{len(gold):,}행 × {gold.shape[1]}열 → {OUT.relative_to(PROJECT)}")

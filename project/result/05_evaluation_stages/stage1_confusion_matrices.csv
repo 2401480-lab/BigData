@@ -1,0 +1,10 @@
+﻿모델,라벨,TN,FP,FN,TP
+로지스틱 회귀,renal_urinary,1316,53,79,93
+로지스틱 회귀,weight_management,1016,172,163,190
+로지스틱 회귀,digestive,286,531,74,650
+랜덤 포레스트,renal_urinary,1303,66,68,104
+랜덤 포레스트,weight_management,1081,107,157,196
+랜덤 포레스트,digestive,350,467,108,616
+XGBoost,renal_urinary,1328,41,73,99
+XGBoost,weight_management,1105,83,159,194
+XGBoost,digestive,284,533,71,653

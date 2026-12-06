@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body style="margin:0">
+<title>사료 MapReduce 시뮬레이션</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0; --line2:#cbd5e1;
+  --j0:#334155; --j1:#2563eb; --j1bg:#eff6ff; --j2:#d97706; --j2bg:#fffbeb; --j3:#7c3aed; --j3bg:#f5f3ff;
+  --ok:#16a34a; --okbg:#f0fdf4; --bad:#dc2626; --badbg:#fef2f2; --hl:#fde047;
+  --sans:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --mono:'JetBrains Mono','D2Coding',Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1760px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+header h1{margin:0 0 6px;font-size:28px;font-weight:900;letter-spacing:-.02em}
+header p{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+header code{font-family:var(--mono);font-size:13px;background:#e2e8f0;padding:0 5px;border-radius:4px}
+.cmd{margin-top:14px;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font:12.5px/1.65 var(--mono);overflow-x:auto;white-space:pre}
+.cmd .c{color:#94a3b8}.cmd .k{color:#7dd3fc}.cmd .s{color:#fcd34d}
+section.block{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px}
+section.block>h2{margin:0 0 4px;font-size:20px;font-weight:800}
+section.block>.lead{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.6}
+.lead code{font-family:var(--mono);font-size:12.5px;background:#f1f5f9;padding:0 4px;border-radius:4px}
+
+/* overview */
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px}
+.fs{flex:1 0 170px;border:1.5px solid var(--line2);border-radius:14px;padding:12px 12px 14px;background:#fff}
+.fs h4{margin:0;font-size:13px;font-weight:800}
+.fs .num{font:800 24px var(--mono);margin:6px 0 4px}
+.fs p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.fs.j1{border-color:var(--j1);background:var(--j1bg)}.fs.j1 h4,.fs.j1 .num{color:var(--j1)}
+.fs.j2{border-color:var(--j2);background:var(--j2bg)}.fs.j2 h4,.fs.j2 .num{color:#b45309}
+.fs.j3{border-color:var(--j3);background:var(--j3bg)}.fs.j3 h4,.fs.j3 .num{color:var(--j3)}
+.fs.ok{border-color:var(--ok);background:var(--okbg)}.fs.ok h4,.fs.ok .num{color:#166534}
+.farr{flex:0 0 34px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.excl{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bars h4{margin:0 0 8px;font-size:14px}
+.bar{display:grid;grid-template-columns:190px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bar .t{height:16px;border-radius:5px;background:#f1f5f9;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px}
+.bar b{font:700 12.5px var(--mono);text-align:right}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;position:sticky;top:env(safe-area-inset-top, 0px);z-index:20}
+.btn{font:600 14px var(--sans);border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.sep{width:1px;height:26px;background:var(--line2)}
+.phasebar{display:grid;grid-template-columns:repeat(9,minmax(96px,1fr));gap:6px;margin:14px 0 12px;overflow-x:auto}
+.ph{font-size:12px;font-weight:600;color:var(--muted);background:#f1f5f9;border-radius:9px;padding:7px 9px;transition:all .25s;line-height:1.35}
+.ph b{display:block;font-size:10.5px;font-weight:700;opacity:.75}
+.ph.on{background:var(--ink);color:#fff}
+.ph.done{background:#e2e8f0;color:var(--ink2)}
+.narr{display:flex;gap:12px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65;min-height:56px}
+.narr .tag{flex:none;font:700 11px var(--sans);background:#f59e0b;color:#fff;border-radius:6px;padding:3px 7px;margin-top:3px}
+.narr code{font-family:var(--mono);background:#fef3c7;padding:0 4px;border-radius:4px;font-size:13px}
+
+/* sim grid */
+.sim-scroll{overflow-x:auto;margin-top:14px;padding-bottom:6px}
+.sim{display:grid;grid-template-columns:300px 330px 340px 300px 340px;gap:14px;min-width:1670px;align-items:start}
+.col{background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:560px}
+.col>h3{margin:0 0 10px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.col>h3 .n{width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.lbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+.file{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px/1.5 var(--mono);color:var(--ink2)}
+.nodes{display:flex;gap:5px;margin-top:6px}
+.node{font:700 10.5px var(--mono);padding:2px 7px;border-radius:999px;background:var(--ok);color:#fff}
+.split{border:1.5px solid var(--j0);border-radius:10px;margin-top:10px;overflow:hidden;background:#fff}
+.split-h{font:700 11.5px var(--sans);padding:6px 9px;color:#fff;background:var(--j0);display:flex;justify-content:space-between}
+.rec{padding:6px 8px;border-top:1px solid #f1f5f9;font-size:11.5px;cursor:pointer;transition:background .2s}
+.rec .nm{font-weight:700;color:var(--ink);display:flex;gap:6px;align-items:center}
+.rec .kv{font:10.5px/1.5 var(--mono);color:var(--muted);word-break:break-all}
+.rec.cur{background:#fef9c3}
+.rec.read{opacity:.55}
+.srct{font:700 9.5px var(--sans);padding:1px 5px;border-radius:4px;background:#e2e8f0;color:var(--ink2);white-space:nowrap}
+
+.task{border:1.5px solid var(--j1);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.task-h{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font:800 12.5px var(--sans);color:#fff;background:var(--j1)}
+.task-h small{font:500 10px var(--mono);opacity:.85;display:block}
+.st{font:700 10.5px var(--sans);background:rgba(255,255,255,.22);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.task .body{padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-height:40px}
+.task.t2{border-color:var(--j2)}.task.t2 .task-h{background:var(--j2)}
+.task.t3{border-color:var(--j3)}.task.t3 .task-h{background:var(--j3)}
+
+.card{border:1px solid var(--line2);border-radius:9px;padding:6px 8px;background:#fff;font-size:11.5px;cursor:pointer}
+.card .hd{display:flex;gap:6px;align-items:center;font-weight:700;margin-bottom:3px}
+.card .hd .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.card .key{font:600 10px var(--mono);color:var(--muted)}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:3px}
+.g5 div{background:#f8fafc;border-radius:5px;padding:2px 3px;text-align:center;font:600 10.5px var(--mono)}
+.g5 div span{display:block;font:500 9.5px var(--sans);color:var(--muted)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
+.g4 div{background:var(--j2bg);border-radius:5px;padding:2px 3px;text-align:center;font:700 11px var(--mono);color:#92400e;min-height:30px}
+.g4 div span{display:block;font:500 9.5px var(--sans);color:var(--muted)}
+.miss{color:var(--bad)!important}
+.row{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:11px;color:var(--ink2);flex-wrap:wrap}
+.pill{font:700 10px var(--sans);padding:1px 7px;border-radius:999px;background:#f1f5f9;color:var(--ink2)}
+.pill.amb{background:#fef3c7;color:#92400e}.pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.dot{font:600 9.5px var(--sans);padding:1px 5px;border-radius:4px;background:#f1f5f9;color:#94a3b8}
+.dot.on{background:var(--j3);color:#fff}
+.lab{font:10.5px/1.45 var(--mono);color:var(--muted);margin-top:2px;word-break:break-all}
+.card.flash{animation:pop .7s}
+@keyframes pop{from{background:#fef08a}to{background:#fff}}
+
+.chip{display:inline-flex;align-items:center;gap:4px;font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;background:#fff;border:1px solid var(--line2);color:var(--ink);white-space:nowrap;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.m{border-color:#86efac;box-shadow:inset 3px 0 0 var(--ok)}
+.chip.e{border-color:#fca5a5;box-shadow:inset 3px 0 0 var(--bad)}
+.chip.k1{border-color:#93c5fd;box-shadow:inset 3px 0 0 var(--j1)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;min-height:26px}
+.part{border:1px dashed var(--line2);border-radius:9px;padding:6px;margin-top:6px;background:#fff}
+.part>.ph2{font:700 11px var(--sans);color:var(--ink2);margin-bottom:5px;display:flex;justify-content:space-between}
+.grp{border:1px solid var(--line2);border-radius:8px;padding:4px 6px;margin-top:4px;background:#f8fafc}
+.grp>b{display:block;font:700 10.5px var(--mono);margin-bottom:3px;word-break:break-all}
+.grp.m>b{color:#166534}.grp.e>b{color:#991b1b}
+.grp.cur{background:#fef9c3;border-color:#facc15}
+.grp.done{opacity:.55}
+.ghost{position:fixed;z-index:999;pointer-events:none;margin:0;box-shadow:0 6px 18px rgba(15,23,42,.25)!important}
+.tr{outline:2.5px solid var(--bad)!important;outline-offset:1px}
+
+.tree{font:12px/1.6 var(--mono);color:var(--ink2)}
+.tree .d{font-weight:700;color:var(--ink)}
+.pfile{border:1.5px solid var(--ok);border-radius:10px;margin:6px 0 8px;background:#fff;overflow:hidden}
+.pfile .h{background:var(--okbg);color:#166534;font:700 11px var(--mono);padding:5px 8px}
+.pfile .ls{padding:4px 8px;min-height:26px;font:10.5px/1.6 var(--mono);color:var(--ink2)}
+.pfile .ls div{border-bottom:1px dotted #e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pfile .ls div.new{animation:pop2 .7s}
+@keyframes pop2{from{background:#fef08a}to{background:transparent}}
+.tagM{color:#166534;font-weight:700}.tagS{color:#991b1b;font-weight:700}
+table.out{width:100%;border-collapse:collapse;font:10.5px var(--mono);margin-top:4px}
+table.out th,table.out td{border-bottom:1px solid #f1f5f9;padding:3px 3px;text-align:center;white-space:nowrap}
+table.out th{color:var(--muted);font:700 9.5px var(--sans)}
+table.out td:first-child,table.out th:first-child{text-align:left}
+.final{display:none;border:1.5px solid var(--ok);border-radius:10px;background:#fff;padding:6px 8px;margin-top:8px}
+.final.show{display:block}
+.final .h{font:800 12px var(--sans);color:#166534}
+.verify{margin-top:10px;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.6;display:none;background:var(--okbg);border:1px solid #bbf7d0;color:#166534}
+.verify.show{display:block}
+
+/* code */
+.codegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.codebox{background:#0f172a;border-radius:12px;overflow:hidden}
+.codebox .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#1e293b;color:#e2e8f0;font:700 12.5px var(--mono)}
+.codebox .hd span{font:600 11px var(--sans);color:#94a3b8}
+.code{margin:0;padding:8px 0;font:12px/1.75 var(--mono);color:#cbd5e1;overflow-x:auto}
+.cl{display:flex;padding:0 12px;border-left:3px solid transparent;transition:background .15s;white-space:pre}
+.cl .nn{width:20px;color:#475569;flex:none;text-align:right;margin-right:10px}
+.cl.on{background:rgba(250,204,21,.18);border-left-color:#facc15;color:#fff}
+.cl.cm{color:#64748b}
+.vars{padding:8px 12px 12px;border-top:1px solid #1e293b;font:11.5px/1.7 var(--mono);color:#e2e8f0;min-height:48px;word-break:break-all}
+.vars b{color:#7dd3fc;font-weight:600}
+.log{margin-top:14px;max-height:160px;overflow:auto;font-size:12.5px;line-height:1.6;color:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.log div{padding:2px 0;border-bottom:1px dashed #f1f5f9}
+.log div:first-child{color:var(--ink);font-weight:600}
+.log code{font-family:var(--mono);font-size:12px}
+
+table.ref{width:100%;border-collapse:collapse;font-size:13px}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.55}
+table.ref th{background:#f8fafc;font-weight:700;color:var(--ink2)}
+table.ref td.r{text-align:right;font-family:var(--mono)}
+table.ref code{font-family:var(--mono);font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.tscroll{overflow-x:auto}
+section.block{min-width:0}
+@media (max-width:900px){
+  .excl,.codegrid{grid-template-columns:1fr}
+  .bar{grid-template-columns:120px 1fr 56px;font-size:12px}
+  header h1{font-size:22px}
+  section.block{padding:16px 14px 18px}
+}
+</style>
+<div class="wrap">
+
+<header>
+  <h1>사료 데이터 Hadoop 전처리 — 원본 8,454건이 model_dataset.csv가 되기까지</h1>
+  <p>쇼핑몰 4곳(다나와·Zooplus·Pets at Home·PetSmart)의 사료 원본을 Hadoop Streaming 작업 3개로 전처리했다. 이 페이지는 <b>실제 데이터에서 고른 상품 10개</b>가 Map → Shuffle → Reduce를 거쳐 <code>model_dataset.csv</code>의 한 줄이 되거나, 이유와 함께 제외되는 과정을 재현한다. 값은 모두 실제 Hadoop 실행 결과다.</p>
+  <div class="cmd"><span class="c"># run_hadoop_v2.ps1 이 hdfs-windows-lab-hdfs1-1 컨테이너에서 실행한 작업 3개</span>
+<span class="k">hadoop jar</span> hadoop-streaming-3.4.3.jar -D mapreduce.job.name=<span class="s">dogfood-v2-job1-standardize</span> -D mapreduce.job.reduces=2 \
+  -mapper <span class="s">'python3 standardize.py map'</span> -reducer <span class="s">'python3 standardize.py reduce'</span> \
+  -input <span class="s">/user/hadoop/lab/dog-food-v2/input/00_gold_raw.jsonl</span> -output <span class="s">.../01-standardized</span>
+<span class="k">hadoop jar</span> ... -D mapreduce.job.name=<span class="s">dogfood-v2-job2-nutrition-label</span> -files nutrition_label.py,<span class="s">category_dictionary_v2.csv</span> \
+  -input <span class="s">.../01-standardized</span> -output <span class="s">.../02-preprocessed</span>
+<span class="k">hadoop jar</span> ... -D mapreduce.job.name=<span class="s">dogfood-v2-job3-select-dataset</span> \
+  -input <span class="s">.../02-preprocessed</span> -output <span class="s">.../03-model-dataset</span>      <span class="c"># → build_csv.py → model_dataset.csv</span></div>
+</header>
+
+<section class="block">
+  <h2>1. 전체 흐름 한눈에 보기</h2>
+  <p class="lead">작업 1·2는 상품을 빼지 않고 형태만 바꾼다. 작업 3에서 처음으로 조건을 통과한 상품만 남기고, 나머지는 이유별로 집계한다.</p>
+  <div class="flow" id="flow"></div>
+  <div class="excl">
+    <div class="bars" id="barsExcl"></div>
+    <div class="bars" id="barsLabel"></div>
+  </div>
+</section>
+
+<section class="block" id="sim">
+  <h2>2. 단계별 시뮬레이션 (실제 상품 10개)</h2>
+  <p class="lead">▶ 재생 또는 ⏭ 한 단계로 진행한다. 상품 카드나 칩을 클릭하면 입력부터 출력까지 같은 상품이 모두 빨간 테두리로 표시된다. 실제 작업은 Map Task 2개, Reduce Task 2개로 실행되었으며, 키는 Hadoop 기본 <code>HashPartitioner</code>와 같은 방식으로 Reduce 0·1에 나뉜다.</p>
+
+  <div class="controls">
+    <button class="btn" id="bReset">⏮ 처음부터</button>
+    <button class="btn primary" id="bPlay">▶ 재생</button>
+    <button class="btn" id="bStep">⏭ 한 단계</button>
+    <button class="btn" id="bEnd">⏩ 끝까지</button>
+    <div class="sep"></div>
+    <label class="ctl">속도 <input type="range" id="speed" min="0.25" max="4" step="0.25" value="1.5"><b id="spv">1.5×</b></label>
+    <label class="ctl"><input type="checkbox" id="stopPhase" checked> 단계마다 멈춤</label>
+    <div class="sep"></div>
+    <button class="btn" id="bClear">✕ 추적 해제</button>
+  </div>
+
+  <div class="phasebar" id="phasebar"></div>
+  <div class="narr"><span class="tag" id="narrTag">준비</span><div id="narr">▶ 재생을 누르면 작업이 시작된다.</div></div>
+
+  <div class="sim-scroll">
+    <div class="sim">
+      <div class="col"><h3><span class="n" style="background:var(--j0)">1</span>HDFS 입력 · Split</h3><div id="inBody"></div></div>
+      <div class="col"><h3><span class="n" style="background:var(--j1)">2</span>작업 1 · 열 이름 통일</h3><div id="j1Body"></div></div>
+      <div class="col"><h3><span class="n" style="background:var(--j2)">3</span>작업 2 · 수분 · 건물기준 · 라벨</h3><div id="j2Body"></div></div>
+      <div class="col"><h3><span class="n" style="background:var(--j3)">4</span>작업 3 · 이름표 · Shuffle</h3><div id="j3Body"></div></div>
+      <div class="col"><h3><span class="n" style="background:var(--ok)">5</span>HDFS 출력 → model_dataset.csv</h3><div id="outBody"></div></div>
+    </div>
+  </div>
+
+  <div class="codegrid">
+    <div class="codebox"><div class="hd">standardize.py <span>작업 1</span></div><pre class="code" id="code1"></pre><div class="vars" id="vars1"></div></div>
+    <div class="codebox"><div class="hd">nutrition_label.py <span>작업 2</span></div><pre class="code" id="code2"></pre><div class="vars" id="vars2"></div></div>
+    <div class="codebox"><div class="hd">select_dataset.py <span>작업 3</span></div><pre class="code" id="code3"></pre><div class="vars" id="vars3"></div></div>
+  </div>
+  <div class="log" id="log"></div>
+</section>
+
+<section class="block">
+  <h2>3. 실제 Hadoop 실행 기록 (전체 8,454건)</h2>
+  <p class="lead">시뮬레이션은 10건만 보여주지만, 아래는 클러스터(NodeManager 3대)에서 전체 데이터로 실행한 실제 기록이다. <code>output/job*_hadoop.log</code>에서 읽었다.</p>
+  <div class="tscroll"><table class="ref" id="jobs"></table></div>
+  <div class="hint">작업 3의 Reduce 입력 그룹 수 = 통과 상품 수(상품마다 키가 다름) + (출처, 제외사유) 묶음 수. Reduce 출력 = 최종 행 + 제외 집계 행 + 제외 상품 목록 행.</div>
+</section>
+</div>
+
+<script>
+const DATA = {"samples": [{"key": "danawa|99806726", "src": "danawa", "id": "99806726", "name": "제일펫푸드 천하제일 풍월 5kg", "split": 0, "rec": 632, "raw": [["상품상세정보", "건식 / 기능: 관절·뼈건강, 소화·장건강, 치석예방·제거, 피부·모질개선, 체중관리 / 조단백: 26% / 조지방: 10% / 조섬유: 5% / 조회분: 10%"]], "std": [26.0, 10.0, 5.0, 10.0, null], "form": "dry", "label": "관절·뼈건강, 소화·장건강, 치석예방·제거, 피부·모질개선, 체중관리", "issues": [], "mm": "dry_imputed_10pct", "mu": 10.0, "dm": [28.89, 11.11, 5.56, 11.11], "cats": ["joint_bone", "digestive", "dental_oral", "skin_coat", "weight_management"], "y": [1, 1, 1, 1, 0, 1, 0, 0, 0], "feed": 1, "status": "include"}, {"key": "zooplus|2645189", "src": "zooplus", "id": "2645189", "name": "Cesar Puppy Trays 8 x 150g", "split": 0, "rec": 2599, "raw": [["조단백", "9.0"], ["조지방", "5.0"], ["조섬유", "0.3"], ["조회분", "2.0"], ["수분", "83.0"], ["사료형태", "Wet food"], ["기능", "Dental care & hygiene|Hair-, fur- & skin care|Immune system|Joints & bone care|Renal care|Urinary care|Vitamin deficiency"]], "std": [9.0, 5.0, 0.3, 2.0, 83.0], "form": "wet", "label": "Dental care & hygiene|Hair-, fur- & skin care|Immune system|Joints & bone care|Renal care|Urinary care|Vitamin deficiency", "issues": [], "mm": "observed", "mu": 83.0, "dm": [52.94, 29.41, 1.76, 11.76], "cats": ["dental_oral", "skin_coat", "immune", "joint_bone", "renal_urinary", "renal_urinary", "nutrition_supplement"], "y": [0, 1, 1, 0, 1, 1, 1, 0, 0], "feed": 0, "status": "include"}, {"key": "petsathome|P3402", "src": "petsathome", "id": "P3402", "name": "Royal Canin Veterinary Cardiac Dry Dog Food", "split": 0, "rec": 1283, "raw": [["조단백", "26.0"], ["조지방", "20.0"], ["조섬유", "1.7"], ["조회분", "5.0"], ["수분", ""], ["food_format", "Dry"], ["기능", "심장"]], "std": [26.0, 20.0, 1.7, 5.0, null], "form": "dry", "label": "심장", "issues": [], "mm": "dry_imputed_10pct", "mu": 10.0, "dm": [28.89, 22.22, 1.89, 5.56], "cats": ["heart"], "y": [0, 0, 0, 0, 0, 0, 0, 0, 1], "feed": 1, "status": "include"}, {"key": "petsmart|21059", "src": "petsmart", "id": "21059", "name": "Hill's Science Diet Perfect Weight Adult Dry Dog Food - Chicken", "split": 0, "rec": 639, "raw": [["crude_protein", "24.0"], ["crude_fat", "8.0"], ["crude_fiber", "5.0"], ["ash", "8.5"], ["moisture", "10.0"], ["food_type", "Kibble"], ["hc_final", "Weight Control"]], "std": [24.0, 8.0, 5.0, 8.5, 10.0], "form": "dry", "label": "Weight Control", "issues": [], "mm": "observed", "mu": 10.0, "dm": [26.67, 8.89, 5.56, 9.44], "cats": ["weight_management"], "y": [0, 0, 0, 1, 0, 0, 0, 0, 0], "feed": 1, "status": "include"}, {"key": "zooplus|217241", "src": "zooplus", "id": "217241", "name": "Royal Canin Pug Adult", "split": 0, "rec": 2487, "raw": [["조단백", "25.0"], ["조지방", "16.0"], ["조섬유", "2.0"], ["조회분", "5.8"], ["수분", ""], ["사료형태", "Dry food"], ["기능", "Hair-, fur- & skin care|Weight management"]], "std": [25.0, 16.0, 2.0, 5.8, null], "form": "dry", "label": "Hair-, fur- & skin care|Weight management", "issues": [], "mm": "dry_imputed_10pct", "mu": 10.0, "dm": [27.78, 17.78, 2.22, 6.44], "cats": ["skin_coat", "weight_management"], "y": [0, 1, 0, 1, 0, 0, 0, 0, 0], "feed": 1, "status": "include"}, {"key": "petsmart|76013", "src": "petsmart", "id": "76013", "name": "Crave Adult Dry Dog Food - Beef", "split": 1, "rec": 491, "raw": [["crude_protein", "34.0"], ["crude_fat", "17.0"], ["crude_fiber", "3.5"], ["ash", ""], ["moisture", "10.0"], ["food_type", "Dry"], ["hc_final", "Skin & Coat"]], "std": [34.0, 17.0, 3.5, null, 10.0], "form": "dry", "label": "Skin & Coat", "issues": [], "mm": "observed", "mu": 10.0, "dm": [37.78, 18.89, 3.89, null], "cats": ["skin_coat"], "y": [0, 1, 0, 0, 0, 0, 0, 0, 0], "feed": 1, "status": "exclude_nutrient_missing"}, {"key": "zooplus|1947816", "src": "zooplus", "id": "1947816", "name": "WOW Adult Lamb", "split": 1, "rec": 2072, "raw": [["조단백", "25.0"], ["조지방", "16.0"], ["조섬유", "3.0"], ["조회분", "7.9"], ["수분", ""], ["사료형태", "Dry food"], ["기능", ""]], "std": [25.0, 16.0, 3.0, 7.9, null], "form": "dry", "label": "", "issues": [], "mm": "dry_imputed_10pct", "mu": 10.0, "dm": [27.78, 17.78, 3.33, 8.78], "cats": [], "y": [0, 0, 0, 0, 0, 0, 0, 0, 0], "feed": 1, "status": "exclude_no_label"}, {"key": "petsathome|7145776P", "src": "petsathome", "id": "7145776P", "name": "AVA Wet Adult Dog Food", "split": 1, "rec": 487, "raw": [["조단백", "6.0"], ["조지방", "3.0"], ["조섬유", "0.2"], ["조회분", "2.0"], ["수분", "80.0"], ["food_format", "Wet"], ["기능", "저알러지"]], "std": [6.0, 3.0, 0.2, 2.0, 80.0], "form": "wet", "label": "저알러지", "issues": [], "mm": "observed", "mu": 80.0, "dm": [30.0, 15.0, 1.0, 10.0], "cats": ["hypoallergenic"], "y": [0, 0, 0, 0, 0, 0, 0, 0, 0], "feed": 0, "status": "exclude_no_model_label"}, {"key": "danawa|101194454", "src": "danawa", "id": "101194454", "name": "한국마즈 로얄캐닌 독 가스트로 인테스티널 로우팻 캔 420g", "split": 1, "rec": 2169, "raw": [["상품상세정보", "습식 / 기능: 소화·장건강, 체중관리 / 조단백: 6.1% / 조지방: 0.5% / 조섬유: 2.5% / 조회분: 1.9% / 수분: 746%"]], "std": [6.1, 0.5, 2.5, 1.9, null], "form": "wet", "label": "소화·장건강, 체중관리", "issues": ["moisture_pct:out_of_range"], "mm": "missing_not_imputed", "mu": null, "dm": [null, null, null, null], "cats": ["digestive", "weight_management"], "y": [1, 0, 0, 1, 0, 0, 0, 0, 0], "feed": 0, "status": "exclude_moisture_missing"}, {"key": "danawa|103695923", "src": "danawa", "id": "103695923", "name": "이티 독 해산물 175g", "split": 1, "rec": 1809, "raw": [["상품상세정보", "습식 / 기능: 관절·뼈건강 / 조단백: 8.5% / 조지방: 8% / 조섬유: 1% / 조회분: 10% / 수분: 78%"]], "std": [8.5, 8.0, 1.0, 10.0, 78.0], "form": "wet", "label": "관절·뼈건강", "issues": [], "mm": "observed", "mu": 78.0, "dm": [38.64, 36.36, 4.55, 45.45], "cats": ["joint_bone"], "y": [0, 0, 1, 0, 0, 0, 0, 0, 0], "feed": 0, "status": "exclude_composition_over_100"}], "raw_total": 8454, "final_total": 2243, "final_by_source": {"danawa": 914, "zooplus": 949, "petsathome": 365, "petsmart": 15}, "excluded_by_reason": {"exclude_composition_over_100": 79, "exclude_moisture_missing": 58, "exclude_no_label": 2574, "exclude_no_model_label": 951, "exclude_nutrient_missing": 2543, "exclude_dm_out_of_range": 6}, "excluded_total": 6211, "labels": {"is_digestive": 1016, "is_skin_coat": 826, "is_joint_bone": 561, "is_weight_management": 627, "is_immune": 198, "is_dental_oral": 195, "is_renal_urinary": 209, "is_vision": 69, "is_heart": 126}, "imputed": 761, "jobs": [{"name": "dogfood-v2-job1-standardize", "id": "job_1795418455683_0017", "maps": "2", "reduces": "2", "map_in": "8454", "map_out": "8454", "groups": "8454", "red_out": "8454"}, {"name": "dogfood-v2-job2-nutrition-label", "id": "job_1795418455683_0020", "maps": "2", "reduces": "2", "map_in": "8454", "map_out": "8454", "groups": "8454", "red_out": "8454"}, {"name": "dogfood-v2-job3-select-dataset", "id": "job_1795418455683_0021", "maps": "2", "reduces": "2", "map_in": "8454", "map_out": "8454", "groups": "2263", "red_out": "8474"}]};
+const S = DATA.samples;
+const SRC = {danawa:'다나와', zooplus:'Zooplus', petsathome:'Pets at Home', petsmart:'PetSmart'};
+const ORDER = {danawa:0, zooplus:1, petsathome:2, petsmart:3};
+const NUTN = ['조단백','조지방','조섬유','조회분','수분'];
+const YN = ['소화','피부','관절','체중','면역','치아','신장요로','눈','심장'];
+const ST = {
+  include:['통과','ok','영양 4개 · 수분 · 합계 · 라벨 조건 모두 만족'],
+  exclude_nutrient_missing:['영양성분 빠짐','bad','영양성분 4개 중 원본에 없는 값이 있음'],
+  exclude_moisture_missing:['수분 없음','bad','건식이 아닌데 수분이 없어 계산할 수 없음'],
+  exclude_dm_out_of_range:['값 100% 초과','bad','계산 결과 하나가 100%를 넘음'],
+  exclude_composition_over_100:['합계 100% 초과','bad','건물기준 4개를 더하면 100%를 넘음 (원본 표기 오류)'],
+  exclude_no_label:['기능 원문 없음','bad','판매 사이트가 기능을 표시하지 않음'],
+  exclude_no_model_label:['9개 라벨 해당 없음','bad','기능은 있지만 9개 라벨에 들지 않음']
+};
+const MM = {observed:['원본 값','',''], dry_imputed_10pct:['건식 → 10% 보정','amb',''], missing_not_imputed:['보정 안 함','bad','']};
+const enc = new TextEncoder();
+function textHash(s){ let h=1; for (const b of enc.encode(s)) h=(Math.imul(31,h)+b)|0; return h; }
+function partOf(k){ return (textHash(k)&0x7fffffff)%2; }
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const fmt=v=>v==null?'없음':(Number.isInteger(v)?String(v):String(+v.toFixed(2)));
+const short=(s,n=22)=>s.length>n?s.slice(0,n-1)+'…':s;
+const sep=s=>s.src==='danawa'?', ':'|';
+const tokens=s=>s.label.split(sep(s)).map(t=>t.trim()).filter(Boolean);
+const k3=s=>s.status==='include'?`M|${s.src}|${s.id}`:`E|${s.src}|${s.status}`;
+const $=id=>document.getElementById(id);
+
+/* ================= overview ================= */
+function buildOverview(){
+  const n=v=>v.toLocaleString('ko-KR');
+  const st=[
+    ['', '원본 CSV 4개', n(DATA.raw_total), '쇼핑몰 4곳의 사료 상품. 사이트마다 열 이름이 다름'],
+    ['', '1단계 · JSONL 변환', n(DATA.raw_total), '상품 1개 = 1줄. 줄바꿈 때문에 상품이 잘리지 않게 함'],
+    ['j1', '작업 1 · 열 이름 통일', n(DATA.raw_total), '“조단백”, “crude_protein” → crude_protein_pct. “26%” → 26'],
+    ['j2', '작업 2 · 계산', n(DATA.raw_total), `건식 수분 결측 10% 보정 · 건물기준 계산 · 라벨 9개 · 판정`],
+    ['j3', '작업 3 · 선별', n(DATA.final_total), `통과만 남김. 제외 ${n(DATA.excluded_total)}건은 사유별 집계`],
+    ['ok', 'model_dataset.csv', n(DATA.final_total), 'X 4개(건물기준) + 사료형태 + Y 9개(라벨) = 17열'],
+  ];
+  $('flow').innerHTML=st.map(([c,h,num,p],i)=>(i?'<div class="farr">→</div>':'')+`<div class="fs ${c}"><h4>${h}</h4><div class="num">${num}</div><p>${p}</p></div>`).join('');
+  const ex=Object.entries(DATA.excluded_by_reason).sort((a,b)=>b[1]-a[1]);
+  const mx=ex[0][1];
+  $('barsExcl').innerHTML='<h4>제외 사유 (전체 '+n(DATA.excluded_total)+'건)</h4>'+ex.map(([k,v])=>`<div class="bar"><span>${ST[k][0]}</span><div class="t"><i style="width:${v/mx*100}%;background:#f87171"></i></div><b>${n(v)}</b></div>`).join('');
+  const lb=Object.entries(DATA.labels); const ml=Math.max(...lb.map(x=>x[1]));
+  $('barsLabel').innerHTML='<h4>최종 '+n(DATA.final_total)+'건의 라벨 수</h4>'+lb.map(([k,v],i)=>`<div class="bar"><span>${k} (${YN[i]})</span><div class="t"><i style="width:${v/ml*100}%;background:#a78bfa"></i></div><b>${n(v)}</b></div>`).join('');
+  const J=DATA.jobs, f=v=>v==null?'-':(+v).toLocaleString('ko-KR');
+  $('jobs').innerHTML='<tr><th>작업</th><th>Job ID</th><th>Map / Reduce Task</th><th>Map 입력</th><th>Map 출력</th><th>Reduce 입력 그룹</th><th>Reduce 출력</th></tr>'+
+    J.map(j=>`<tr><td><code>${j.name}</code></td><td><code>${j.id||'-'}</code></td><td class="r">${j.maps} / ${j.reduces}</td><td class="r">${f(j.map_in)}</td><td class="r">${f(j.map_out)}</td><td class="r">${f(j.groups)}</td><td class="r">${f(j.red_out)}</td></tr>`).join('');
+}
+
+/* ================= engine ================= */
+const RESET={reset:true};
+let RUN=0, playing=false, turbo=false, speed=1.5, waiters=[], timer=null, trace=null, started=false;
+const BASE=700;
+const D=ms=>turbo?0:ms/speed;
+function kick(){ if((playing||turbo)&&!timer&&waiters.length) timer=setTimeout(release, turbo?0:BASE/speed); }
+function release(){ clearTimeout(timer); timer=null; const ws=waiters; waiters=[]; ws.forEach(w=>w()); }
+function gate(my){ return new Promise(res=>{ waiters.push(res); kick(); }).then(()=>{ if(my!==RUN) throw RESET; }); }
+async function phaseGate(my){ if($('stopPhase').checked&&!turbo) setPlaying(false); await gate(my); }
+function setPlaying(v){ playing=v; $('bPlay').textContent=v?'⏸ 일시정지':'▶ 재생'; if(v) kick(); else { clearTimeout(timer); timer=null; } }
+
+const PHASES=[['①','입력 · Split'],['②','작업1 Map'],['③','작업1 Shuffle·Reduce'],['④','작업2 수분 보정'],['⑤','작업2 건물기준'],['⑥','작업2 라벨·판정'],['⑦','작업3 Map 이름표'],['⑧','작업3 Shuffle'],['⑨','작업3 Reduce·저장']];
+function phase(i){ document.querySelectorAll('.ph').forEach((p,k)=>p.className='ph'+(k<i?' done':k===i?' on':'')); $('narrTag').textContent=PHASES[i]?PHASES[i][0]+' '+PHASES[i][1]:'완료'; }
+function narr(h){ $('narr').innerHTML=h; const d=document.createElement('div'); d.innerHTML=h; $('log').prepend(d); while($('log').children.length>60) $('log').lastChild.remove(); }
+
+async function fly(fromEl,toEl,my){
+  if(turbo||!fromEl||!toEl){ if(toEl) toEl.style.visibility=''; return; }
+  toEl.style.visibility='hidden';
+  const a=fromEl.getBoundingClientRect(), b=toEl.getBoundingClientRect();
+  const g=toEl.cloneNode(true); g.classList.add('ghost'); g.style.visibility=''; g.style.left=a.left+'px'; g.style.top=a.top+'px'; g.style.width=b.width+'px';
+  document.body.appendChild(g);
+  try{ await g.animate([{transform:'translate(0,0) scale(1.05)',opacity:.35},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(1)`,opacity:1}],{duration:D(560),easing:'cubic-bezier(.3,.7,.2,1)'}).finished; }catch(e){}
+  g.remove(); toEl.style.visibility='';
+  if(my!==RUN) throw RESET;
+}
+function applyTrace(){ document.querySelectorAll('[data-key]').forEach(e=>e.classList.toggle('tr',trace!==null&&e.dataset.key===trace)); }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-key]'); if(!t||!t.closest('.sim')) return; trace=trace===t.dataset.key?null:t.dataset.key; applyTrace(); });
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); const n=d.firstChild; if(trace&&n.dataset&&n.dataset.key===trace) n.classList.add('tr'); return n; }
+function cur(key){ document.querySelectorAll('.rec').forEach(r=>{ if(r.classList.contains('cur')){ r.classList.remove('cur'); r.classList.add('read'); } }); const r=document.querySelector(`.rec[data-key="${key}"]`); if(r){ r.classList.remove('read'); r.classList.add('cur'); r.scrollIntoView({block:'nearest',inline:'nearest'}); } }
+
+/* ================= code panels ================= */
+const CODE1=['# Mapper — 상품 1건(JSON 1줄)씩 처리','for line in sys.stdin:','    x = json.loads(line); s = x["source"]','    ident = r.get(ID_FIELD.get(s, "product_id"))','    for name, ko, en in zip(NAMES, KO, EN):','        raw = r.get(en if s == "petsmart" else ko)  # 다나와는 상품상세정보에서 정규식','        value, issues = parse_number(raw)          # "26%" → 26.0','    out["food_form"] = form(raw_form)              # dry / wet / ...','    print(f"{s}|{ident}\\t{json.dumps(out)}")','# Reducer — 같은 키(출처|상품ID)끼리 모임','for key, group in groupby(stdin, key):','    rows.sort(영양성분이_많은_순); print(rows[0])'];
+const CODE2=['# Mapper','moisture = x["moisture_pct"]','if moisture is None and x["food_form"] == "dry":','    moisture = DRY_MOISTURE                # 10.0','x[dst] = round(value / (100 - moisture) * 100, 2)','for token in label.split(SEPARATOR.get(s, "|")):','    entry = dictionary.get((s, token))','    if entry["model_label"]: x[entry["model_label"]] = 1','x["사료형태"] = 1 if x["food_form"] == "dry" else 0','x["model_status"] = 판정(영양 → 수분 → 범위 → 합계 → 라벨)','print(f"{s}|{id}\\t{json.dumps(x)}")'];
+const CODE3=['# Mapper — 이름표(키) 붙이기','if x["model_status"] == "include":','    print(f"M|{s}|{id}\\t" + csv_line(17개 열))','else:','    print(f"E|{s}|{status}\\t" + json.dumps([id, name]))','# Hadoop — 파티션 → 키 정렬 → 같은 키 모으기','# Reducer','for key, group in groupby(records, key):','    if kind == "M": print("MODEL\\t" + values[0])','    else: print("SUMMARY\\t" + csv_line([s, reason, len(values)]))'];
+function renderCode(id,lines){ $(id).innerHTML=lines.map((l,i)=>`<div class="cl${l.trim().startsWith('#')?' cm':''}" data-n="${i+1}"><span class="nn">${i+1}</span><span>${esc(l)||' '}</span></div>`).join(''); }
+function hl(id,nums){ $(id).querySelectorAll('.cl').forEach(c=>c.classList.toggle('on',nums.includes(+c.dataset.n))); }
+function vars(id,html){ $(id).innerHTML=html; }
+
+/* ================= build ================= */
+function build(){
+  document.querySelectorAll('.ghost').forEach(g=>g.remove());
+  $('log').innerHTML='';
+  $('phasebar').innerHTML=PHASES.map(([n,t])=>`<div class="ph"><b>${n}</b>${t}</div>`).join('');
+  phase(-1); $('narrTag').textContent='준비'; $('narr').innerHTML='▶ 재생을 누르면 작업이 시작된다.';
+  const recHtml=s=>`<div class="rec" data-key="${s.key}"><div class="nm"><span class="srct">${SRC[s.src]}</span>${esc(short(s.name,26))}</div>`+
+    s.raw.map(([k,v])=>`<div class="kv">${esc(k)}: ${v===''?'<span class="miss">(빈칸)</span>':esc(v)}</div>`).join('')+`</div>`;
+  $('inBody').innerHTML=`<div class="file">/user/hadoop/lab/dog-food-v2/input/<b>00_gold_raw.jsonl</b><br>${DATA.raw_total.toLocaleString()}줄 · 상품 1개 = 1줄 · 복제 3<div class="nodes"><span class="node">hdfs1</span><span class="node">hdfs2</span><span class="node">hdfs3</span></div></div>`+
+    [0,1].map(sp=>`<div class="split" id="split${sp}"><div class="split-h"><span>split ${sp}</span><span>→ Map Task ${sp}</span></div>${S.filter(s=>s.split===sp).map(recHtml).join('')}</div>`).join('')+
+    `<div class="hint">실제로는 split마다 수천 줄이 있다. 여기서는 단계별 결과가 서로 다른 상품 10개만 보여준다.</div>`;
+  $('j1Body').innerHTML=[0,1].map(m=>`<div class="task"><div class="task-h"><div>Map Task ${m}<small>standardize.py map</small></div><span class="st" id="j1st${m}">대기</span></div><div class="body" id="j1m${m}"></div></div>`).join('')+
+    `<div class="task"><div class="task-h"><div>Shuffle → Reduce<small>키 = 출처|상품ID</small></div><span class="st" id="j1rst">대기</span></div><div class="body">`+
+    [0,1].map(r=>`<div class="part"><div class="ph2"><span>Reduce ${r}</span><span id="j1rc${r}"></span></div><div class="chips" id="j1r${r}"></div></div>`).join('')+`</div></div>`;
+  $('j2Body').innerHTML=`<div class="task t2"><div class="task-h"><div>Map Task 0 · 1<small>nutrition_label.py map · 사전 배포(-files)</small></div><span class="st" id="j2st">대기</span></div><div class="body" id="j2c"></div></div>`;
+  $('j3Body').innerHTML=`<div class="task t3"><div class="task-h"><div>Map 출력 (이름표)<small>M = 통과 · E = 제외</small></div><span class="st" id="j3st">대기</span></div><div class="body"><div class="chips" id="j3map"></div></div></div>`+
+    `<div class="task t3"><div class="task-h"><div>Shuffle · 정렬 · 모으기<small>같은 이름표 = 같은 묶음</small></div><span class="st" id="j3sst">대기</span></div><div class="body">`+
+    [0,1].map(r=>`<div class="part"><div class="ph2"><span>Reduce ${r}</span><span id="j3rc${r}"></span></div><div id="j3r${r}"></div></div>`).join('')+`</div></div>`;
+  $('outBody').innerHTML=`<div class="tree"><div class="d">/user/hadoop/lab/dog-food-v2/03-model-dataset/</div><div>├─ _SUCCESS <span id="succ" style="display:none;color:var(--ok);font-weight:700">✓</span></div></div>`+
+    [0,1].map(r=>`<div class="pfile"><div class="h">part-0000${r} (Reduce ${r})</div><div class="ls" id="p${r}"></div></div>`).join('')+
+    `<div class="final" id="final"><div class="h">build_csv.py → output/model_dataset.csv</div><div id="finalTable"></div><div class="h" style="margin-top:8px">exclusion_summary.csv</div><div id="sumTable"></div></div><div class="verify" id="verify"></div>`;
+  renderCode('code1',CODE1); renderCode('code2',CODE2); renderCode('code3',CODE3);
+  vars('vars1','—'); vars('vars2','—'); vars('vars3','—');
+}
+
+/* ================= run ================= */
+async function run(my){
+  try{
+    /* ① 입력 */
+    phase(0);
+    narr(`HDFS의 <code>00_gold_raw.jsonl</code>(${DATA.raw_total.toLocaleString()}줄)을 Hadoop이 <b>split 2개</b>로 나누고, Map Task 2개가 동시에 하나씩 맡는다. 원본은 사이트마다 열 이름이 다르다. 다나와는 영양성분이 <code>상품상세정보</code> 한 칸에 문장으로 들어 있다.`);
+    await phaseGate(my);
+    for(const sp of [0,1]){ $('split'+sp).style.outline='3px solid var(--hl)'; narr(`split ${sp} → Map Task ${sp}: 상품 ${S.filter(s=>s.split===sp).length}개 (실제로는 수천 개)`); await gate(my); $('split'+sp).style.outline=''; }
+
+    /* ② 작업1 Map */
+    phase(1);
+    narr('<b>작업 1 Map</b>: 상품마다 출처별 열을 찾아 숫자로 바꾸고, 공통 이름(<code>crude_protein_pct</code> 등)에 넣는다. 결과에 이름표 <code>출처|상품ID</code>를 붙여 출력한다.');
+    await phaseGate(my);
+    $('j1st0').textContent=$('j1st1').textContent='실행 중';
+    const order=[0,1,2,3,4].flatMap(i=>[S.filter(s=>s.split===0)[i],S.filter(s=>s.split===1)[i]]);
+    for(const s of order){
+      cur(s.key);
+      hl('code1',[2,3,4,5,6,7,8,9]);
+      const g5=NUTN.map((nm,i)=>`<div class="${s.std[i]==null?'miss':''}"><span>${nm}</span>${fmt(s.std[i])}</div>`).join('');
+      const card=el(`<div class="card" data-key="${s.key}"><div class="hd"><span class="srct">${SRC[s.src]}</span><span class="nm">${esc(s.name)}</span></div><div class="key">${s.key}</div><div class="g5">${g5}</div><div class="row">제형 <span class="pill">${s.form}</span></div><div class="lab">기능: ${s.label?esc(s.label):'<span class="miss">(없음)</span>'}</div></div>`);
+      $('j1m'+s.split).appendChild(card);
+      await fly(document.querySelector(`.rec[data-key="${s.key}"]`),card,my);
+      const miss=NUTN.filter((_,i)=>s.std[i]==null);
+      let extra='';
+      if(s.issues.length) extra=` 원본 <code>${esc(s.raw[0][1].match(/수분\s*:\s*[^/]+/)?.[0]||s.issues.join(', '))}</code>는 100을 넘는 이상한 값이라 추측하지 않고 <b>없음</b>으로 둔다.`;
+      narr(`<b>${esc(short(s.name,30))}</b> (${SRC[s.src]}): 조단백 ${fmt(s.std[0])} · 조지방 ${fmt(s.std[1])} · 조섬유 ${fmt(s.std[2])} · 조회분 ${fmt(s.std[3])} · 수분 ${fmt(s.std[4])}, 제형 <code>${s.form}</code>.${miss.length?` 빈 값: <b>${miss.join(', ')}</b>.`:''}${extra}`);
+      vars('vars1',`<b>Map ${s.split}</b> s = "${s.src}" · ident = "${s.id}"<br>out = {crude_protein_pct: ${fmt(s.std[0])}, moisture_pct: ${s.std[4]==null?'None':s.std[4]}, food_form: "${s.form}"}<br>출력 키 = "${s.key}"`);
+      await gate(my);
+    }
+    $('j1st0').textContent=$('j1st1').textContent='완료';
+    document.querySelectorAll('.rec').forEach(r=>r.classList.remove('cur','read'));
+
+    /* ③ 작업1 Shuffle/Reduce */
+    phase(2);
+    narr('<b>Shuffle</b>: Hadoop이 키(<code>출처|상품ID</code>)의 해시값으로 Reduce 0·1을 정하고, 같은 키를 한 곳에 모은다. <b>Reduce</b>는 같은 상품이 여러 번 있으면 정보가 가장 많은 1건만 남긴다.');
+    await phaseGate(my);
+    $('j1rst').textContent='실행 중'; hl('code1',[10,11,12]);
+    const j1order=[0,1].flatMap(r=>S.filter(s=>partOf(s.key)===r).sort((a,b)=>cmp(a.key,b.key)));
+    for(const s of j1order){
+      const r=partOf(s.key);
+      const chip=el(`<span class="chip k1" data-key="${s.key}">${s.key}</span>`);
+      $('j1r'+r).appendChild(chip);
+      await fly(document.querySelector(`#j1Body .card[data-key="${s.key}"]`),chip,my);
+      $('j1rc'+r).textContent=$('j1r'+r).children.length+'개';
+      narr(`키 <code>${s.key}</code> → 해시 % 2 = <b>${r}</b> → Reduce ${r}. 같은 키가 1건뿐이라 그대로 출력한다.`);
+      vars('vars1',`<b>Reduce ${r}</b> key = "${s.key}" · len(rows) = 1 · duplicate_count = 0`);
+      await gate(my);
+    }
+    $('j1rst').textContent='완료';
+    narr(`작업 1 완료. 실제 전체 실행: Map 입력 ${(+DATA.jobs[0].map_in).toLocaleString()} → Reduce 출력 ${(+DATA.jobs[0].red_out).toLocaleString()}. 중복은 0건이라 빠진 상품이 없다. 결과는 HDFS <code>01-standardized/part-00000, part-00001</code>.`);
+    await gate(my);
+
+    /* ④ 작업2 수분 */
+    phase(3);
+    narr('<b>작업 2 Map ①</b>: 수분이 없을 때 <b>건식만</b> 10%로 채운다. 습식은 수분이 72~85%로 넓게 퍼져 있어 하나의 값으로 채우면 오차가 커지므로 채우지 않는다.');
+    await phaseGate(my);
+    $('j2st').textContent='실행 중';
+    for(const s of j1order){
+      hl('code2',[2,3,4]);
+      const [mt,mc]=MM[s.mm];
+      const card=el(`<div class="card" data-key="${s.key}"><div class="hd"><span class="srct">${SRC[s.src]}</span><span class="nm">${esc(s.name)}</span></div><div class="row">수분 <b>${s.mu==null?'<span class="miss">없음</span>':fmt(s.mu)+'%'}</b> <span class="pill ${mc}">${mt}</span> <span class="pill">${s.form}</span></div><div class="g4" id="dm-${s.key}"></div><div id="lb-${s.key}"></div></div>`);
+      $('j2c').appendChild(card);
+      await fly(document.querySelector(`#j1Body .chip[data-key="${s.key}"]`),card,my);
+      const why = s.mm==='observed'?`원본에 수분 ${fmt(s.mu)}%가 있어 그대로 쓴다.`: s.mm==='dry_imputed_10pct'?`건식인데 수분이 없어서 <b>10%로 채운다</b>.`:`제형이 <code>${s.form}</code>(건식 아님)이고 수분이 없어서 채우지 않는다 → 건물기준 계산 불가.`;
+      narr(`<b>${esc(short(s.name,30))}</b>: ${why}`);
+      vars('vars2',`moisture_pct = ${s.std[4]==null?'None':s.std[4]} · food_form = "${s.form}"<br>→ moisture_used = ${s.mu==null?'None':s.mu} · method = "${s.mm}"`);
+      await gate(my);
+    }
+
+    /* ⑤ 건물기준 */
+    phase(4);
+    narr('<b>작업 2 Map ②</b>: <code>건물기준 = 영양성분 ÷ (100 − 수분) × 100</code>. 수분을 뺀 기준으로 바꿔야 수분이 많은 습식과 적은 건식을 같은 잣대로 비교할 수 있다.');
+    await phaseGate(my);
+    for(const s of j1order){
+      hl('code2',[5]);
+      const box=$('dm-'+s.key);
+      box.innerHTML=['조단백','조지방','조섬유','조회분'].map((nm,i)=>`<div class="${s.dm[i]==null?'miss':''}"><span>${nm}</span>${s.dm[i]==null?'계산 불가':fmt(s.dm[i])}</div>`).join('');
+      box.closest('.card').classList.remove('flash'); void box.offsetWidth; box.closest('.card').classList.add('flash');
+      let t;
+      if(s.mu==null) t='수분이 없어 4개 모두 <b>계산할 수 없다</b>.';
+      else { t=`조단백 ${fmt(s.std[0])} ÷ (100 − ${fmt(s.mu)}) × 100 = <b>${fmt(s.dm[0])}</b>`; const miss=['조단백','조지방','조섬유','조회분'].filter((_,i)=>s.dm[i]==null); if(miss.length) t+=` · <b>${miss.join(', ')}</b>는 원본 값이 없어 계산 불가`; const sum=s.dm.every(v=>v!=null)?s.dm.reduce((a,b)=>a+b,0):null; if(sum!=null) t+=` · 4개 합계 ${fmt(sum)}%${sum>100?' → <b style="color:var(--bad)">100% 초과!</b>':''}`; }
+      narr(`<b>${esc(short(s.name,30))}</b>: ${t}`);
+      vars('vars2',`value = ${fmt(s.std[0])} · moisture = ${s.mu==null?'None':s.mu}<br>건물기준_조단백_pct = ${s.dm[0]==null?'None':s.dm[0]}`);
+      await gate(my);
+    }
+
+    /* ⑥ 라벨·판정 */
+    phase(5);
+    narr('<b>작업 2 Map ③</b>: 기능 문구를 사전(<code>category_dictionary_v2.csv</code>, 표현 84개)으로 9개 라벨에 대응시킨다. 다나와는 <code>, </code>, 나머지는 <code>|</code>로 나눈다. 마지막으로 최종 파일에 넣을지 판정한다.');
+    await phaseGate(my);
+    for(const s of j1order){
+      hl('code2',[6,7,8,9,10]);
+      const [stt,stc,stw]=ST[s.status];
+      $('lb-'+s.key).innerHTML=`<div class="dots">${YN.map((n,i)=>`<span class="dot${s.y[i]?' on':''}">${n}</span>`).join('')}</div><div class="row">사료형태 <b>${s.feed}</b> · 판정 <span class="pill ${stc}">${stt}</span></div>`;
+      const card=$('lb-'+s.key).closest('.card'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+      const tk=tokens(s);
+      const mapped=tk.map((t,i)=>`“${esc(t)}” → ${s.cats[i]??'?'}`).join(', ');
+      narr(`<b>${esc(short(s.name,30))}</b>: ${tk.length?mapped:'기능 문구 없음'}. 9개 라벨 중 <b>${s.y.reduce((a,b)=>a+b,0)}개</b>가 1. 판정 <b>${stt}</b> — ${stw}.`);
+      vars('vars2',`tokens = ${JSON.stringify(tk)}<br>Y = [${s.y.join(', ')}] · 사료형태 = ${s.feed}<br>model_status = "${s.status}"`);
+      await gate(my);
+    }
+    $('j2st').textContent='완료';
+    narr(`작업 2 완료. 실제 전체 실행에서 건식 수분 결측 ${''}10% 보정은 3,119건, 상품 수는 그대로 ${(+DATA.jobs[1].red_out).toLocaleString()}건이다. 아직 빼지 않고 판정만 기록했다.`);
+    await gate(my);
+
+    /* ⑦ 작업3 Map */
+    phase(6);
+    narr('<b>작업 3 Map</b>: 판정에 따라 이름표를 붙인다. 통과면 <code>M|출처|상품ID</code>(상품마다 다른 이름표), 제외면 <code>E|출처|제외사유</code>(같은 이유끼리 같은 이름표).');
+    await phaseGate(my);
+    $('j3st').textContent='실행 중';
+    for(const s of j1order){
+      const k=k3(s), m=s.status==='include';
+      hl('code3',m?[2,3]:[4,5]);
+      const chip=el(`<span class="chip ${m?'m':'e'}" data-key="${s.key}" title="${esc(s.name)}">${esc(k)}</span>`);
+      $('j3map').appendChild(chip);
+      await fly(document.querySelector(`#j2c .card[data-key="${s.key}"]`),chip,my);
+      narr(`<b>${esc(short(s.name,30))}</b> → 이름표 <code>${esc(k)}</code>`);
+      vars('vars3',`model_status = "${s.status}"<br>출력 키 = "${esc(k)}"`);
+      await gate(my);
+    }
+    $('j3st').textContent='완료';
+
+    /* ⑧ Shuffle */
+    phase(7);
+    narr('<b>Shuffle</b>: Hadoop이 이름표의 해시값으로 Reduce 0·1을 정하고, 이름표 순으로 정렬해 <b>같은 이름표끼리 한 묶음</b>으로 모은다. 이 부분은 Python 코드가 아니라 Hadoop이 한다.');
+    await phaseGate(my);
+    $('j3sst').textContent='실행 중'; hl('code3',[6]);
+    const groups=[0,1].map(r=>{ const ks=[...new Set(S.map(k3).filter(k=>partOf(k)===r))].sort(cmp); return ks; });
+    groups.forEach((ks,r)=>{ $('j3r'+r).innerHTML=ks.map(k=>`<div class="grp ${k[0]==='M'?'m':'e'}" data-g="${esc(k)}"><b>${esc(k)}</b><div class="chips"></div></div>`).join(''); $('j3rc'+r).textContent=ks.length+'묶음'; });
+    for(const r of [0,1]) for(const k of groups[r]) for(const s of S.filter(x=>k3(x)===k)){
+      const box=document.querySelector(`#j3r${r} .grp[data-g="${CSS.escape(k)}"] .chips`);
+      const chip=el(`<span class="chip ${k[0]==='M'?'m':'e'}" data-key="${s.key}">${esc(short(s.name,16))}</span>`);
+      box.appendChild(chip);
+      await fly(document.querySelector(`#j3map .chip[data-key="${s.key}"]`),chip,my);
+      narr(`<code>${esc(k)}</code> → 해시 % 2 = <b>${r}</b> → Reduce ${r}의 묶음에 <b>${esc(short(s.name,24))}</b> 추가`);
+      await gate(my);
+    }
+    $('j3sst').textContent='완료';
+
+    /* ⑨ Reduce */
+    phase(8);
+    narr('<b>작업 3 Reduce</b>: 묶음을 하나씩 처리한다. <code>M</code> 묶음은 CSV 한 줄(<code>MODEL</code>)로, <code>E</code> 묶음은 개수를 세어 <code>SUMMARY</code> 한 줄로 HDFS에 쓴다.');
+    await phaseGate(my);
+    for(const r of [0,1]) for(const k of groups[r]){
+      const g=document.querySelector(`#j3r${r} .grp[data-g="${CSS.escape(k)}"]`);
+      g.classList.add('cur');
+      const mem=S.filter(x=>k3(x)===k);
+      let line, key=mem[0].key;
+      if(k[0]==='M'){ const s=mem[0]; line=`<span class="tagM">MODEL</span>  ${s.src},${s.id},${esc(short(s.name,14))},${s.dm.map(fmt).join(',')},${s.feed},${s.y.join(',')}`; hl('code3',[8,9]); narr(`<code>${esc(k)}</code>: 통과 상품 → <code>model_dataset.csv</code>에 들어갈 한 줄을 part-0000${r}에 쓴다.`); }
+      else { const [,src,rs]=k.split('|'); line=`<span class="tagS">SUMMARY</span>  ${src},${rs},${mem.length}`; key=null; hl('code3',[8,10]); narr(`<code>${esc(k)}</code>: 제외 ${mem.length}건 → “${ST[rs][0]}” 개수를 세어 기록한다. (상품 목록은 <code>EXCLUDED</code> 줄로 따로 남는다)`); }
+      vars('vars3',`<b>Reduce ${r}</b> key = "${esc(k)}" · len(values) = ${mem.length}`);
+      const ln=el(`<div class="new"${key?` data-key="${key}"`:''}>${line}</div>`);
+      $('p'+r).appendChild(ln);
+      await fly(g,ln,my);
+      g.classList.remove('cur'); g.classList.add('done');
+      await gate(my);
+    }
+    $('succ').style.display='inline';
+    /* build_csv */
+    const inc=S.filter(s=>s.status==='include').sort((a,b)=>ORDER[a.src]-ORDER[b.src]||cmp(a.id,b.id));
+    $('finalTable').innerHTML=`<table class="out"><tr><th>출처</th><th>조단백</th><th>조지방</th><th>조섬유</th><th>조회분</th><th>형태</th><th>Y 9개</th></tr>`+
+      inc.map(s=>`<tr data-key="${s.key}"><td>${s.src}</td>${s.dm.map(v=>`<td>${fmt(v)}</td>`).join('')}<td>${s.feed}</td><td>${s.y.join('')}</td></tr>`).join('')+`</table>`;
+    const sums={}; S.filter(s=>s.status!=='include').forEach(s=>{ const k=s.src+','+s.status; sums[k]=(sums[k]||0)+1; });
+    $('sumTable').innerHTML=`<table class="out"><tr><th>출처</th><th>제외사유</th><th>건수</th></tr>`+Object.entries(sums).sort((a,b)=>ORDER[a[0].split(',')[0]]-ORDER[b[0].split(',')[0]]||cmp(a[0],b[0])).map(([k,v])=>{ const [s,r]=k.split(','); return `<tr><td>${s}</td><td>${ST[r][0]}</td><td>${v}</td></tr>`; }).join('')+`</table>`;
+    $('final').classList.add('show'); applyTrace();
+    $('verify').innerHTML=`<b>샘플 10건</b>: 통과 ${inc.length}건 · 제외 ${S.length-inc.length}건<br><b>실제 전체 실행</b>: 원본 ${DATA.raw_total.toLocaleString()}건 → model_dataset.csv <b>${DATA.final_total.toLocaleString()}건</b> + 제외 ${DATA.excluded_total.toLocaleString()}건 (품질 점검 13개 항목 통과)`;
+    $('verify').classList.add('show');
+    narr(`HDFS의 part 파일 2개를 내려받아 <code>build_csv.py</code>가 <code>MODEL</code> 줄은 <code>model_dataset.csv</code>로, <code>SUMMARY</code> 줄은 <code>exclusion_summary.csv</code>로 나눈다. 실제 결과: <b>${DATA.final_total.toLocaleString()}건 · 17열</b>.`);
+    phase(9); hl('code1',[]); hl('code2',[]); hl('code3',[]);
+    turbo=false; setPlaying(false); started=false; $('bPlay').textContent='▶ 다시 재생';
+  }catch(e){ if(e!==RESET) throw e; }
+}
+
+function reset(){ RUN++; turbo=false; setPlaying(false); waiters=[]; clearTimeout(timer); timer=null; started=false; build(); }
+function start(){ if(started) return; started=true; RUN++; build(); run(RUN); }
+$('bReset').onclick=reset;
+$('bPlay').onclick=()=>{ if(!started){ start(); setPlaying(true); return; } setPlaying(!playing); };
+$('bStep').onclick=()=>{ if(!started){ start(); return; } setPlaying(false); release(); };
+$('bEnd').onclick=()=>{ if(!started) start(); turbo=true; release(); kick(); };
+$('speed').oninput=e=>{ speed=+e.target.value; $('spv').textContent=speed+'×'; };
+$('bClear').onclick=()=>{ trace=null; applyTrace(); };
+buildOverview(); build();
+</script>
+
+</body>
+</html>

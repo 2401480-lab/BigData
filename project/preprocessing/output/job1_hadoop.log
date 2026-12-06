@@ -1,0 +1,109 @@
+packageJobJar: [/tmp/hadoop-unjar13032342261221653459/] [] /tmp/streamjob4513277388792509685.jar tmpDir=null
+2026-12-03 06:08:48,366 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at hdfs1/172.20.0.4:8032
+2026-12-03 06:08:48,540 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at hdfs1/172.20.0.4:8032
+2026-12-03 06:08:48,811 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1796278078597_0001
+2026-12-03 06:08:49,542 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-03 06:08:49,822 INFO mapreduce.JobSubmitter: number of splits:2
+2026-12-03 06:08:50,128 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1796278078597_0001
+2026-12-03 06:08:50,129 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-03 06:08:50,336 INFO conf.Configuration: resource-types.xml not found
+2026-12-03 06:08:50,336 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-03 06:08:50,752 INFO impl.YarnClientImpl: Submitted application application_1796278078597_0001
+2026-12-03 06:08:50,813 INFO mapreduce.Job: The url to track the job: http://hdfs1:8088/proxy/application_1796278078597_0001/
+2026-12-03 06:08:50,814 INFO mapreduce.Job: Running job: job_1796278078597_0001
+2026-12-03 06:08:56,942 INFO mapreduce.Job: Job job_1796278078597_0001 running in uber mode : false
+2026-12-03 06:08:56,943 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-03 06:09:04,012 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-03 06:09:09,034 INFO mapreduce.Job:  map 100% reduce 50%
+2026-12-03 06:09:10,040 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-03 06:09:10,050 INFO mapreduce.Job: Job job_1796278078597_0001 completed successfully
+2026-12-03 06:09:10,148 INFO mapreduce.Job: Counters: 76
+	File System Counters
+		FILE: Number of bytes read=5821513
+		FILE: Number of bytes written=12898900
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=27561253
+		HDFS: Number of bytes written=5826502
+		HDFS: Number of read operations=16
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=4
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=2
+		Launched reduce tasks=2
+		Data-local map tasks=2
+		Total time spent by all maps in occupied slots (ms)=15354
+		Total time spent by all reduces in occupied slots (ms)=12510
+		Total time spent by all map tasks (ms)=7677
+		Total time spent by all reduce tasks (ms)=6255
+		Total vcore-milliseconds taken by all map tasks=7677
+		Total vcore-milliseconds taken by all reduce tasks=6255
+		Total megabyte-milliseconds taken by all map tasks=3930624
+		Total megabyte-milliseconds taken by all reduce tasks=3202560
+	Map-Reduce Framework
+		Map input records=8454
+		Map output records=8454
+		Map output bytes=5787685
+		Map output materialized bytes=5821525
+		Input split bytes=242
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=8454
+		Reduce shuffle bytes=5821525
+		Reduce input records=8454
+		Reduce output records=8454
+		Spilled Records=16908
+		Shuffled Maps =4
+		Failed Shuffles=0
+		Merged Map outputs=4
+		GC time elapsed (ms)=59
+		CPU time spent (ms)=5820
+		Physical memory (bytes) snapshot=1264472064
+		Virtual memory (bytes) snapshot=9219821568
+		Total committed heap usage (bytes)=1056964608
+		Peak Map Physical memory (bytes)=342769664
+		Peak Map Virtual memory (bytes)=2294067200
+		Peak Reduce Physical memory (bytes)=296607744
+		Peak Reduce Virtual memory (bytes)=2323365888
+	Job1_Flags
+		duplicate_flag=2078
+	Job1_FoodForm
+		dry=5525
+		multi_value=357
+		semi_moist=202
+		unknown=195
+		wet=2532
+	Job1_Map
+		input_danawa=2470
+		input_petsathome=1595
+		input_petsmart=838
+		input_zooplus=3551
+	Job1_Missing
+		ash_pct=2520
+		crude_fat_pct=779
+		crude_fiber_pct=1707
+		crude_protein_pct=762
+		moisture_pct=4031
+	Job1_ParseIssues
+		out_of_range=23
+		typo_fixed=7
+		unparsed=34
+	Job1_Reduce
+		output_danawa=2470
+		output_petsathome=1595
+		output_petsmart=838
+		output_zooplus=3551
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=27561011
+	File Output Format Counters 
+		Bytes Written=5826502
+2026-12-03 06:09:10,148 INFO streaming.StreamJob: Output directory: /user/hadoop/lab/dog-food-v2/01-standardized

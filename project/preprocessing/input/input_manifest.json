@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "danawa",
+      "file": "data/01_raw/danawa_dogfood.csv",
+      "records": 2470,
+      "sha256": "90f8f61880819d18bc5dd30b5e6ae868f2e798445f191d8ea536e00c56c8ebea"
+    },
+    {
+      "source": "zooplus",
+      "file": "data/01_raw/zooplus_dog_food.csv",
+      "records": 3551,
+      "sha256": "b25f49c664a65451ffd18aff4148e4b3ddfb00d3e392a1153ee563b3576a58dc"
+    },
+    {
+      "source": "petsathome",
+      "file": "data/01_raw/petsathome_dog_food.csv",
+      "records": 1595,
+      "sha256": "f64b2005d9e666771348bb91d3dc5deb7fff24e14ef9da0a2af7c195be428ba1"
+    },
+    {
+      "source": "petsmart",
+      "file": "data/01_raw/petsmart_dryfood_product.csv",
+      "records": 838,
+      "sha256": "21cdd59ec4b75ffb9f20354a99e520e24b1ca9253ff970b519151b31c72b784a"
+    }
+  ],
+  "output": "preprocessing/input/00_gold_raw.jsonl",
+  "records": 8454,
+  "output_sha256": "d98d848ee50a46e41910f19be1be649d706560f18a2db25c539fdab4bf4cb880",
+  "roundtrip_verified": true
+}

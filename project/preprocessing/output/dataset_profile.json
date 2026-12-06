@@ -1,0 +1,78 @@
+{
+  "rows": 1546,
+  "gold_rows": 1175,
+  "additional_rows": 371,
+  "rows_by_source": {
+    "danawa": 501,
+    "zooplus": 546,
+    "petsathome": 115,
+    "petsmart": 13,
+    "fressnapf": 243,
+    "fressnapf_ch": 6,
+    "maxizoo_fr": 18,
+    "maxizoo_ie": 1,
+    "maxizoo_pl": 14,
+    "petgo": 89
+  },
+  "excluded_by_reason": {
+    "exclude_composition_over_100": 12,
+    "exclude_moisture_missing": 2,
+    "exclude_multi_form": 84,
+    "exclude_no_label": 3520,
+    "exclude_no_model_label": 1316,
+    "exclude_nutrient_missing": 700,
+    "exclude_size_variant": 718,
+    "exclude_form_moisture_mismatch": 1,
+    "exclude_source_duplicate": 661,
+    "exclude_label_not_curated": 265
+  },
+  "label_positive": {
+    "is_digestive": 728,
+    "is_skin_coat": 501,
+    "is_joint_bone": 347,
+    "is_weight_management": 355,
+    "is_immune": 112,
+    "is_dental_oral": 111,
+    "is_renal_urinary": 172,
+    "is_vision": 37,
+    "is_heart": 65
+  },
+  "labels_per_row": {
+    "1": 1000,
+    "2": 325,
+    "3": 126,
+    "4": 78,
+    "5": 15,
+    "6": 1,
+    "7": 1
+  },
+  "feed_form": {
+    "1": 1161,
+    "0": 380,
+    "": 5
+  },
+  "moisture_imputed_gold_rows": 392,
+  "x_stats": {
+    "건물기준_조단백_pct": {
+      "min": 4.23,
+      "median": 28.09,
+      "max": 78.95
+    },
+    "건물기준_조지방_pct": {
+      "min": 0.45,
+      "median": 15.38,
+      "max": 59.26
+    },
+    "건물기준_조섬유_pct": {
+      "min": 0.0,
+      "median": 3.9,
+      "max": 35.78
+    },
+    "건물기준_조회분_pct": {
+      "min": 0.78,
+      "median": 8.33,
+      "max": 27.27
+    }
+  },
+  "sha256": "04e3ffe8562ec860973c20f597b64b009767a9f956add271a303eabb69ec8c91"
+}

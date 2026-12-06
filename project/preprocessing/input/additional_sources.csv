@@ -1,0 +1,372 @@
+출처,상품ID,상품명,건물기준_조단백_pct,건물기준_조지방_pct,건물기준_조섬유_pct,건물기준_조회분_pct,사료형태,is_digestive,is_skin_coat,is_joint_bone,is_weight_management,is_immune,is_dental_oral,is_renal_urinary,is_vision,is_heart
+fressnapf,1232366002,bosch High Premium Concept Adult Lamm & Reis 3 kg,23.37,11.41,2.72,6.3,1,1,1,0,0,0,0,0,0,0
+fressnapf,1239858,bosch Trockenfutter Hund Adult Sensitive Lamm & Reis 3 kg,25.0,15.56,2.78,8.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1100606,Pedigree Nassfutter Hund Adult ClassicSorten Geflügel 12x800 g,40.53,28.95,2.63,13.16,0,1,0,0,0,0,0,0,0,0
+fressnapf,1001478013,SELECT GOLD Complete Trockenfutter Hund Maxi Adult Rind 4 kg,27.78,14.44,2.78,7.67,1,1,0,0,0,0,0,0,0,0
+fressnapf,1232604007,bosch High Premium Concept Adult Geflügel & Hirse 15 kg,23.37,11.41,2.72,6.41,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001740001,"HAPPY DOG Sensible Trockenfutter Hund Adult, Neuseeland, Lamm 1 kg",23.08,13.19,2.75,8.79,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001755004,SELECT GOLD Sensitive Trockenfutter Hund Adult Maxi Lachs und Kartoffel 4 kg,26.11,14.44,3.33,7.22,1,1,0,0,0,0,1,0,0,0
+fressnapf,1003016002,ROYAL CANIN Maxi Adult 4 kg,28.89,18.89,1.78,8.44,1,1,1,1,0,0,0,0,0,0
+fressnapf,1232366009,"bosch Mini Senior Geflügel 2,5 kg",20.65,7.61,7.61,5.54,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001743012,SELECT GOLD Sensitive Trockenfutter Hund Mini Ente und Kartoffel 1 kg,27.78,16.67,3.89,7.78,1,1,0,0,0,0,0,0,0,0
+fressnapf,1232317002,bosch Adult Menue 15 kg,25.54,14.67,2.72,6.52,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001740002,"HAPPY DOG Sensible Trockenfutter Hund Adult, Toscana 1 kg",26.37,8.24,2.75,7.69,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001743006,SELECT GOLD Sensitive Trockenfutter Hund Adult Medium Lamm und Reis 1 kg,26.11,15.56,2.78,8.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,1001718008,SELECT GOLD Sensitive Senior Maxi Lamm und Reis 4 kg,25.56,11.11,3.33,5.56,1,1,0,1,0,0,0,0,0,0
+fressnapf,1232604005,bosch Medium Junior Geflügel 15 kg,28.26,14.13,2.72,6.52,1,1,0,0,0,0,0,0,0,0
+fressnapf,1052757,"ROYAL CANIN Maltese Adult 1,5 kg",26.52,19.89,1.55,6.85,1,1,1,0,0,0,0,0,0,0
+fressnapf,1232366007,bosch Mini Adult Geflügel und Hirse 3 kg,27.17,15.22,2.72,6.52,1,1,0,0,0,0,0,0,0,0
+fressnapf,1002891001,ROYAL CANIN Labrador Adult Sterilisiert 12 kg,33.33,12.22,7.44,7.22,1,1,0,1,0,0,0,0,0,0
+fressnapf,1003112008,ROYAL CANIN Giant Adult 15 kg,31.11,22.22,3.56,6.78,1,1,0,1,0,0,0,0,0,0
+fressnapf,1232366005,bosch Junior Lamm & Reis 3 kg,27.17,14.13,2.72,7.93,1,1,0,0,0,0,0,0,0,0
+fressnapf,1001469001,SELECT GOLD Trockenfutter Hund Complete Mini Adult Rind 1 kg,27.78,17.78,3.33,7.89,1,1,1,0,0,0,1,0,0,0
+fressnapf,1232317003,"bosch Puppy 7,5 kg",30.43,18.48,2.72,6.52,1,1,0,0,0,0,0,0,0,0
+fressnapf,1001478010,SELECT GOLD Complete Medium Senior Huhn 4 kg,25.56,13.33,3.89,7.44,1,1,1,0,0,0,0,0,0,0
+fressnapf,1001469013,SELECT GOLD Complete Mini Senior Huhn 1 kg,25.56,13.33,3.89,7.22,1,1,0,0,0,0,1,0,0,0
+fressnapf,1227732,Terra Canis Hypoallergen Adult Pferd 6x400 g,33.45,40.85,2.11,4.93,0,1,1,0,0,0,0,0,0,0
+fressnapf,1001740005,"HAPPY DOG Sensible Trockenfutter Hund Adult, Karibik 1 kg",25.27,13.19,2.75,7.69,1,1,0,1,0,0,0,0,0,0
+fressnapf,1293766,"HAPPY DOG Sensible Trockenfutter Hund Adult, Montana 1 kg",23.08,10.99,2.75,9.89,1,1,0,1,0,0,0,0,0,0
+fressnapf,1257827,"ROYAL CANIN Veterinary Hypoallergenic Small Dogs 3,5 kg",26.67,17.78,0.78,9.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1153210,ROYAL CANIN Veterinary Hypoallergenic 7 kg,23.33,21.11,1.22,6.89,1,1,1,0,0,0,0,0,0,0
+fressnapf,1001478008,SELECT GOLD Complete Trockenfutter Hund Maxi Adult Huhn 4 kg,27.78,13.33,2.78,8.0,1,1,0,0,0,0,0,0,0,0
+fressnapf,1314351,RINTI Canine Intestinal Adult 6 x 800g Huhn,24.07,14.81,2.96,5.56,0,1,0,0,0,0,0,0,0,0
+fressnapf,1001743020,SELECT GOLD Sensitive XS Adult Ente und Kartoffel 1 kg,27.78,16.67,3.89,7.78,1,1,0,0,0,0,0,0,0,0
+fressnapf,1001718002,SELECT GOLD Sensitive Medium Junior Lamm mit Lachs und Kartoffel 4 kg,28.89,17.78,3.33,8.89,1,1,0,1,0,0,1,0,0,0
+fressnapf,1293953,Purina ONE Mini Adult Reich an Rind 800 g,30.0,18.89,1.67,8.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1302166,ROYAL CANIN Veterinary Hypoallergenic Mousse 12x400 g,28.34,14.17,6.88,9.72,0,1,0,0,0,0,0,0,0,0
+fressnapf,1001743022,SELECT GOLD Sensitive XS Senior Lamm und Reis 1 kg,25.56,13.33,3.89,6.11,1,1,0,0,0,0,0,0,0,0
+fressnapf,1003016010,ROYAL CANIN Medium Adult 4 kg,27.78,15.56,1.78,6.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1317072,ROYAL CANIN Digestive Care Adult Mousse 12x85 g,40.76,27.49,6.16,8.53,0,1,1,0,0,0,0,0,0,0
+fressnapf,1307295,"animonda Integra Protect Nassfutter Hund, Adult, Sensitive Lamm und Amaranth 6x400 g",40.0,34.0,1.2,12.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1002897004,"ROYAL CANIN X-Small Ageing 12+ 1,5 kg",26.67,17.78,1.89,5.33,1,1,0,0,0,0,1,0,0,0
+fressnapf,1416642,"ROYAL CANIN Veterinary Hypoallergenic Moderate Calorie 1,5 kg",25.56,13.33,1.22,7.78,1,1,0,0,1,0,0,0,0,0
+fressnapf,1082869,"ROYAL CANIN Mops Puppy 1,5 kg",32.04,19.89,1.66,7.85,1,1,1,0,0,0,0,0,0,0
+fressnapf,1001740008,"HAPPY DOG Sensible Trockenfutter Adult, Piemonte 1 kg",25.82,15.38,2.75,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1001736006,"HAPPY DOG Sensible Trockenfutter Hund Adult, Canada 4 kg",27.47,15.38,3.85,8.79,1,1,0,1,0,0,0,0,0,0
+fressnapf,1365832,Hill's Prescription Diet Digestive Care i/d Low Fat Ragout mit Huhn und Gemüse 12x354 g,23.45,9.29,3.19,6.64,0,1,0,0,0,0,0,0,0,0
+fressnapf,1372829,"HAPPY DOG Sensible Trockenfutter Hund Junior, Lamm & Reis 4 kg",28.57,14.29,3.3,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1366031,"Hill's Prescription Diet i/d Sensitive Trockenfutter für Hunde, Adult, mit Ei und Reis zur Unterstützung der Verdauung 12 kg",26.67,20.33,3.44,6.44,1,1,0,0,0,0,0,0,0,0
+fressnapf,1274558,"DOG'S LOVE Nassfutter Hund, Adult, Hypoallergen Ente 6x400 g",29.17,29.17,6.25,10.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1325155,"Hill's Science Plan Trockenfutter Hund, Large Breed Mature Adult, mit Huhn 14 kg",18.91,15.11,3.37,5.0,1,1,0,1,0,0,0,0,0,0
+fressnapf,1233236,"animonda Vom Feinsten Nassfutter Hund, Adult, Rind, Ei und Schinken mit Schlemmerkern 22x150 g",50.0,26.11,2.78,10.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1372825,"HAPPY DOG fit & vital Trockenfutter Hund, Junior 10 kg",28.57,14.29,3.3,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1326955,"Hill's Science Plan Trockenfutter Hund, Performance, Adult, mit Huhn 14 kg",31.2,25.98,1.74,5.76,1,1,0,0,0,0,0,0,0,0
+fressnapf,1372828,"HAPPY DOG Sensible Trockenfutter Hund Puppy, Lamm & Reis 1 kg",32.97,17.58,3.3,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1371613,"HAPPY DOG fit & vital Trockenfutter Hund, Puppy 10 kg",32.97,17.58,3.3,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1274559,DOG'S LOVE HYPOALLERGEN Pferd 6x400 g,43.48,26.09,6.52,10.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1324190,"Hill's Science Plan Trockenfutter Hund, Small & Mini Mature Adult, mit Huhn 6 kg",18.8,15.22,2.61,5.33,1,1,1,0,0,0,0,0,0,0
+fressnapf,1458733,"HAPPY DOG Sensible Trockenfutter Hund Adult, Mini Toscana 800 g",26.37,8.24,2.75,8.24,1,1,0,1,0,0,0,0,0,0
+fressnapf,1458741,"HAPPY DOG fit & vital Trockenfutter Hund Senior, Mini 800 g",25.82,12.09,2.2,6.59,1,1,0,1,0,0,0,0,0,0
+fressnapf,1348159,"Edgard & Cooper Trockenfutter Hund, Adult, Frischer norwegischer Lachs 2x12 kg",27.78,17.22,3.89,8.78,1,1,0,0,0,0,0,0,0,0
+fressnapf,1348160,"Edgard & Cooper Trockenfutter für Hunde, Adult, Lamm 2x12 kg",27.78,16.67,3.89,9.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,1394133,Edgard & Cooper Adult Leckerer Lachs und Truthahn 11x150 g,50.0,27.78,1.67,12.22,0,1,0,0,0,0,0,0,0,0
+fressnapf,1458734,"HAPPY DOG Sensible Trockenfutter Hund Adult, Mini Canada 800 g",27.47,15.38,3.85,8.79,1,1,0,1,0,0,0,0,0,0
+fressnapf,1380904,VetLife Farmina Hypoallergenic Fisch & Kartoffel 6 x 300 g,43.18,25.91,0.91,11.36,0,1,0,0,0,0,0,0,0,0
+fressnapf,1457248,"BeG Buddy Trockenfutter Insekten Hund, hypoallergenes Insektenfutter - glutenfrei & sensitive, 4 kg",28.82,14.52,5.13,8.62,1,1,0,0,0,0,0,0,0,0
+fressnapf,1337273,VetLife Farmina UltraHypo 12 kg,20.0,16.67,1.33,5.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1425813,"HAPPY DOG Sensible Trockenfutter Puppy, Mini 4 kg",32.97,17.58,2.75,9.34,1,1,0,1,0,0,0,0,0,0
+fressnapf,1457249,"BeG Buddy Trockenfutter Insekten, Insektenfutter für Hunde, Allergie / Unverträglichkeit 10 kg",28.82,14.52,5.13,8.62,1,1,1,0,0,0,0,0,0,0
+fressnapf,1256011,PRO PLAN Puppy Medium Sensitive Digestion Lamm 3 kg,33.33,21.11,2.78,8.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1356162,VetLife Farmina Hypoallergenic Fisch 12 kg,17.22,14.44,1.89,8.44,1,1,0,0,0,0,0,0,0,0
+fressnapf,1767257,I love my cat Katzenfutter Nass mit Insekten - 200g,40.0,24.0,2.0,8.8,0,1,0,0,0,0,0,1,0,0
+fressnapf,1767078,Bellfor Hundefutter Nass mit Insekten für Welpen - Landgut-Menü Junior - 400g,31.82,27.27,3.18,9.09,0,1,0,0,0,0,0,1,0,0
+fressnapf,1766988,Bellfor Hundefutter Nass mit Insekten Landgut-Menü - 400g,34.09,29.55,3.18,10.45,0,1,0,0,0,0,0,1,0,0
+fressnapf,2590154,Wildfang VetLine Trockenfutter mit Peptiden für Hunde - Gastrointestinal 100 ml,27.17,16.85,4.35,7.61,1,1,0,0,0,0,0,0,0,0
+fressnapf,1767228,Bellfor Hundefutter Nass mit Insekten Getreidefrei - Landgut-Menü - 800g,34.09,29.55,3.18,10.45,0,1,0,0,0,0,0,1,0,0
+fressnapf,1651694,SELECT GOLD Medica Nassfutter Hund Adult Hypoallergen mit Insekten 6x400 g,30.95,23.81,7.14,9.52,0,1,0,0,0,0,0,0,0,0
+fressnapf,1654740,"SELECT GOLD Medica Nassfutter Hund Adult Schonkost, Huhn Pute mit Reis 6x400 g",44.29,23.33,0.95,10.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1654730,"SELECT GOLD Medica Nassfutter Hund Adult Hypoallergen, Pute 10x150 g",51.0,25.5,2.0,11.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1767090,Bellfor Hundefutter Nass mit Insekten - Landgut-Menü - 6x200g,34.09,29.55,3.18,10.45,0,1,0,0,0,0,0,1,0,0
+fressnapf,1792733,"Hill's Science Plan Nassfutter Hund, Small & Mini Adult, 12x200 g",22.0,13.5,3.0,6.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,2639076,ALPHAZOO Nassfutter Wild + Rind 6 x 400g für Hunde,44.17,28.75,1.67,11.25,0,1,0,0,0,0,0,0,0,0
+fressnapf,2639079,ALPHAZOO Nassfutter Angus Rind + Lamm 6 x 400g für Hunde,40.4,33.2,1.6,11.6,0,1,0,0,0,0,0,0,0,0
+fressnapf,2639078,ALPHAZOO Nassfutter Kaninchen + Kalb 6 x 400g für Hunde,42.5,25.0,2.0,11.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,2639080,ALPHAZOO Nassfutter Ente + Huhn 6 x 400g für Hunde,51.0,25.5,2.0,12.5,0,1,0,0,0,0,0,0,0,0
+fressnapf,1718121,"ALPHAZOO Monoprotein Rind 6 x 400g, Nassfutter Rind für Hunde",41.15,34.62,1.54,8.46,0,1,0,0,0,0,0,0,0,0
+fressnapf,1767039,"I love my cat Trockenfutter für Katzen mit Lachs - 1,2 kg",35.56,20.0,4.22,8.33,1,1,1,0,0,0,0,0,0,0
+fressnapf,1657417,"WOLFSBLUT Adult VetLine Gastrointestinal, Ente 2 kg",22.22,11.11,3.11,10.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1472913,"SELECT GOLD Medica Schonkost kalorienreduziert mit Huhn 2,5 kg",25.56,8.33,6.67,7.0,1,1,0,0,0,0,0,0,0,0
+fressnapf,1472895,"SELECT GOLD Medica Schonkost fettreduziert Huhn 2,5 kg",24.18,7.69,2.2,6.59,1,1,0,0,0,0,0,0,0,0
+fressnapf,1767239,"Bellfor Trockenfutter mit Lamm und Kaninchen - Heide-Schmaus Mini - 2,5 kg",27.47,14.29,4.4,9.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1458694,"SELECT GOLD Medica Schonkost Mini Geflügel 2,5kg",26.67,13.33,0.78,6.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,1458699,"SELECT GOLD Medica Schonkost Geflügel und Kartoffel 2,5 kg",27.78,14.44,2.22,6.67,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766985,"Bellfor Freiland-Schmaus Mini für kleine Hunderassen mit Huhn - 2,5 kg",35.56,20.0,5.0,8.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766940,"Bellfor Trockenfutter für Hunde mit Huhn Gutshof-Schmaus - 2,5 kg",28.33,17.78,3.89,8.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766939,"Bellfor Trockenfutter für Hunde mit Lachs und Forelle Wildbach-Schmaus - 2,5 kg",25.56,16.67,3.33,7.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766941,"Bellfor Trockenfutter mit Weidelamm und Wildkaninchen Heide-Schmaus - 2,5 kg",24.44,14.44,3.56,9.78,1,1,0,0,0,0,0,0,0,0
+fressnapf,1657418,"WOLFSBLUT Adult VetLine Hypoallergenic, Pferd 2 kg",22.22,15.56,3.33,10.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,2114270,Pro-Nutrition Protect Hund Digest 2 kg,26.0,11.0,5.0,7.0,1,1,0,0,0,0,0,0,0,0
+fressnapf,1458713,"SELECT GOLD Medica Hypoallergen PLUS Lachs 2,5 kg",26.11,18.33,2.89,7.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1458712,"SELECT GOLD Medica Hypoallergen Ente 2,5 kg",23.89,15.56,4.44,9.44,1,1,0,0,0,0,0,0,0,0
+fressnapf,1472896,"SELECT GOLD Medica Hypoallergen kalorienreduziert Lachs 2,5 kg",25.56,7.22,5.56,6.67,1,1,0,0,0,0,0,0,0,0
+fressnapf,1472897,"SELECT GOLD Medica Schonkost Junior 2,5 kg",31.87,24.18,2.2,8.24,1,1,0,0,0,0,0,0,0,0
+fressnapf,1767040,"I love my cat Trockenfutter für Katzen mit Insektenprotein - 1,2 kg",33.33,20.0,7.44,9.11,1,1,0,0,0,0,0,1,0,0
+fressnapf,1458695,"SELECT GOLD Medica Hypoallergen Mini Pferd 2,5 kg",27.22,17.22,3.67,6.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1472894,"SELECT GOLD Medica Schonkost Konstipation Huhn 2,5 kg",25.56,17.78,7.22,7.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,1958503,Dr John Hyppo Huhn mit Hafer 4 kg,21.02,10.51,3.0,6.0,1,1,0,0,0,0,0,0,0,0
+fressnapf,1363424,"Edgard & Cooper Trockenfutter Hund, Adult, Knackige Karotten und Zucchini 2,5 kg",27.17,13.04,4.35,8.7,1,1,0,0,0,0,0,0,0,0
+fressnapf,1808716,"WOLFSBLUT Adult VetLine Hypoallergenic, Pferd 6x395 g",50.0,22.5,2.5,15.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1766958,Bellfor Trockenfutter für Welpen und Junge Hunde mit Huhn - Wiesen-Schmaus Junior - 4 kg,31.11,16.67,2.78,6.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766956,Bellfor Trockenfutter für Hunde mit Huhn - Wiesen-Schmaus - 4 kg,26.67,14.44,3.0,5.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766938,Bellfor Trockenfutter für Hunde mit Lachs und Forelle Forstbach-Schmaus - 4 kg,25.56,14.44,3.89,7.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,1767233,Bellfor Hundetrockenfutter mit Ente - Wildsee-Schmaus - 4 kg,28.57,13.19,5.38,7.69,1,1,0,0,0,0,0,0,0,0
+fressnapf,4713397,WOOOF Kaltgepresst Regular 6 kg,27.17,11.96,2.17,6.52,1,1,1,0,0,0,0,0,0,0
+fressnapf,4713394,WOOOF Krokant Regular 6 kg,25.0,14.13,3.26,6.52,1,1,0,0,0,0,1,0,0,0
+fressnapf,1033644,NaturVital Premium 5 kg,26.03,10.01,3.8,7.01,1,1,1,0,0,0,1,0,0,0
+fressnapf,1495924,FAVLY Petfood Nature Cookies Pute 720 g,18.89,7.78,4.44,2.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,2103849,Marsavet Veganes Hundefutter - Trockenfutter mit mikrobiellem Protein - MicroBell,25.0,10.87,3.8,8.37,1,1,1,0,0,0,0,0,0,0
+fressnapf,1766948,"Bellfor Trockenfutter für Hunde mit Huhn - Freiland-Schmaus - 6,0 kg",27.78,14.44,6.11,7.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,4713398,WOOOF Kaltgepresst Lachs 6 kg,29.8,13.25,2.21,5.52,1,1,1,0,0,0,0,0,0,0
+fressnapf,3241854,"ROYAL CANIN Veterinary Junior Hypoallergenic 3,5kg",25.56,21.11,1.11,9.0,1,1,0,0,0,0,0,0,0,0
+fressnapf,4713395,WOOOF Krokant Lachs 6 kg,26.09,14.13,2.17,4.89,1,1,1,0,0,0,0,0,0,0
+fressnapf,1766937,"Bellfor Trockenfutter für Hunde mit Huhn, Truthahn und Entenfleisch - 7,5 kg",28.33,17.78,3.89,8.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766936,"Bellfor Trockenfutter mit Weidelamm und Wildkaninchen - Heide-Schmaus - 7,5 kg",24.44,14.44,3.56,9.78,1,1,0,0,0,0,0,0,0,0
+fressnapf,1832397,"FAVLY Petfood Nassfutter Pute mit Quinoa, Rote Beete & Fenchel 6x800 g",35.91,31.36,1.36,5.45,0,1,0,0,0,0,0,0,0,0
+fressnapf,1931971,Terra Canis Nassfutter Hund Hypoallergen Adult Strauß 6x800 g,55.56,20.44,1.78,5.33,0,1,1,0,0,0,0,0,0,0
+fressnapf,1766954,"Bellfor Trockenfutter mit Huhn für Welpen und Junge Hunde - Freiland-Schmaus Junior - 7,5 kg",31.11,18.89,5.56,8.56,1,1,0,0,0,0,0,0,0,0
+fressnapf,1729579,FAVLY Petfood Nassfutter Ente mit Hirse & Spinat 6x800 g,32.67,17.93,1.2,9.56,0,1,0,0,0,0,0,0,0,0
+fressnapf,1832399,"FAVLY Petfood Nassfutter Lamm mit Süßkartoffel, Karotte & Leinöl 6x800 g",29.79,22.98,2.55,9.79,0,1,0,0,0,0,0,0,0,0
+fressnapf,1832352,Bellfor Hundefutter Nass mit Insekten - Naturfarm-Menü - 6x800g,31.82,27.27,4.55,6.36,0,1,0,0,0,0,0,1,0,0
+fressnapf,2152680,MyPetClub Wild (getreidefrei) 8 kg,25.0,14.13,3.26,8.7,1,1,1,0,0,0,0,0,0,0
+fressnapf,1767248,"Bellfor Hundefutter für kleine Hunderassen mit Huhn - Freiland-Schmaus Mini - 7,5 kg",35.56,20.0,5.0,8.89,1,1,0,0,0,0,0,0,0,0
+fressnapf,1766935,"Bellfor Trockenfutter für Hunde mit Wildlachs und Bachforelle - Wildbach-Schmaus - 7,5 kg",25.56,16.67,3.33,7.22,1,1,0,0,0,0,0,0,0,0
+fressnapf,1832395,"FAVLY Petfood Nassfutter Wild mit Amaranth, Brokkoli & Leinöl 6x800 g",39.02,30.73,2.44,6.83,0,1,0,0,0,0,0,0,0,0
+fressnapf,1832404,"FAVLY Petfood Nassfutter Pferd mit Zucchini, Süßkartoffel & Birne 6x800 g",51.34,17.11,3.21,5.88,0,1,0,0,0,0,0,0,0,0
+fressnapf,1957691,"Dr John Lamm mit Reis 12,5 kg",21.02,10.51,2.5,9.01,1,1,0,0,0,0,0,0,0,0
+fressnapf,1687102,cdVet Fit-Crock Basic Rind Mini,27.27,11.36,1.02,8.4,1,1,0,0,0,0,0,0,0,0
+fressnapf,1687103,cdVet Fit-Crock Basic Rind Maxi,27.27,11.36,1.02,8.4,1,1,0,0,0,0,0,0,0,0
+fressnapf,1897042,MyPetClub Junior Trockenfutter getreidefrei mit Lachs - 8 kg,30.43,17.39,2.61,6.96,1,1,0,0,0,0,0,0,0,0
+fressnapf,2449818,FAVLY Petfood Trockenfutter Iberico mit Kürbis & Apfel 5 kg,27.78,10.0,3.33,8.89,1,1,1,0,0,0,0,1,0,0
+fressnapf,2691714,FAVLY Petfood Trockenfutter Lamm mit Karotte & Roter Beete 5 kg,27.78,11.11,4.11,8.56,1,1,1,0,0,0,0,1,0,0
+fressnapf,1965330,"Dr John Hyppoallergen Aktiv Trockenfutter Reich an Huhn und Reis 12,5 kg",30.02,20.02,2.8,6.51,1,1,0,0,0,0,0,0,0,0
+fressnapf,1687100,cdVet Fit-Crock Classic Lamm Mini,22.61,8.18,3.69,6.25,1,1,0,0,0,0,0,0,0,0
+fressnapf,1687099,cdVet Fit-Crock Classic Lamm Maxi,22.61,8.18,3.69,6.25,1,1,0,0,0,0,0,0,0,0
+fressnapf,1958505,"Dr John Ente und Lachs 12,5 kg",24.02,10.51,2.0,7.01,1,1,0,0,0,0,0,0,0,0
+fressnapf,1232604006,bosch Maxi Junior Geflügel 15 kg,26.09,13.04,2.72,6.52,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001478012,SELECT GOLD Complete Trockenfutter Hund Medium Adult Rind 4 kg,27.78,14.44,3.89,8.11,1,0,1,0,0,0,0,0,0,0
+fressnapf,1003112005,ROYAL CANIN Maxi Adult 5+ 15 kg,28.89,18.89,1.78,7.11,1,0,0,1,0,0,0,0,0,0
+fressnapf,1003112007,ROYAL CANIN Giant Puppy 15 kg,37.78,15.56,1.44,8.78,1,0,0,1,0,0,0,0,0,0
+fressnapf,1325158,"Hill's Science Plan Trockenfutter Hund, Healthy Mobility, Large Breed Adult, mit Huhn 14 kg",21.41,14.02,2.61,4.78,1,0,0,1,0,0,0,0,0,0
+fressnapf,1069018,"EUKANUBA Trockenfutter Hund Premium Working & Endurance Adult, Huhn 15 kg",32.61,21.74,1.96,7.61,1,0,0,0,0,0,1,0,0,0
+fressnapf,1325152,"Hill's Science Plan Trockenfutter Hund, Medium Puppy, mit Huhn 14 kg",29.78,19.46,1.85,8.37,1,0,0,1,0,0,0,0,0,0
+fressnapf,1390796,Hill's Prescription Diet j/d mit Huhn 12x370 g,20.42,19.37,4.58,5.28,0,0,0,1,0,0,0,0,0,0
+fressnapf,1001718018,SELECT GOLD Sensitive Trockenfutter Hund Adult Maxi Pferd und Tapioka 4 kg,24.44,14.44,2.78,10.56,1,0,1,0,0,0,0,0,0,0
+fressnapf,1100057,"REAL NATURE Nassfutter Hund, Junior, Kalb und Huhn 6x800 g",43.6,28.0,1.6,10.0,0,0,1,0,0,0,0,0,0,0
+fressnapf,1100031,"REAL NATURE Nassfutter Hund, Senior, Lamm und Kalb 6x800 g",41.67,22.92,2.08,10.83,0,0,1,0,0,0,0,0,0,0
+fressnapf,1001492009,SELECT GOLD Complete Maxi Senior Huhn 12 kg,25.56,12.22,3.33,7.11,1,0,1,1,0,0,0,0,0,0
+fressnapf,1232604009,bosch High Premium Concept Adult Lachs & Kartoffel 15 kg,23.37,11.41,2.72,6.41,1,0,1,1,0,0,0,0,0,0
+fressnapf,1232604004,bosch High Premium Concept Adult Fisch & Kartoffel 15 kg,23.37,11.41,2.72,6.52,1,0,1,1,0,0,0,0,0,0
+fressnapf,1003019001,ROYAL CANIN Mini Adult 2 kg,30.0,17.78,1.89,7.56,1,0,1,0,0,0,1,0,0,0
+fressnapf,1099424,"REAL NATURE Nassfutter Hund, Senior, Huhn und Ente 6x200 g",45.22,23.48,4.35,13.04,0,0,1,0,0,0,0,0,0,0
+fressnapf,1002897002,"ROYAL CANIN Adult X-Small 1,5 kg",26.67,20.0,1.89,6.22,1,0,1,0,0,0,1,0,0,0
+fressnapf,1099488,"REAL NATURE Nassfutter Hund, Junior, Kaninchen und Pute 6x200 g",45.65,23.91,1.74,11.74,0,0,1,0,0,0,0,0,0,0
+fressnapf,1001743015,SELECT GOLD Sensitive Trockenfutter Hund Adult Medium Pferd und Tapioka 1 kg,24.44,14.44,4.44,10.56,1,0,1,0,0,0,0,0,0,0
+fressnapf,1248539,"REAL NATURE Nassfutter Hund, Junior, Rind und Huhn mit Ente 17x100 g",47.83,26.09,1.3,8.7,0,0,1,0,0,0,0,0,0,0
+fressnapf,1031762,"ROYAL CANIN Poodle Adult 1,5 kg",33.15,20.99,6.08,2.32,1,0,1,0,0,0,1,0,0,0
+fressnapf,1163230,ROYAL CANIN Yorkshire Terrier Adult 3 kg,31.11,20.0,3.11,5.67,1,0,1,0,0,0,0,0,0,0
+fressnapf,1206427,PRO PLAN Adult Medium Everyday Nutrition Huhn 14 kg,28.89,17.78,2.22,8.33,1,0,1,1,0,0,1,0,0,0
+fressnapf,1342010,PERFECT FIT Adult 1+ Huhn M/L 6kg,27.78,15.56,2.56,10.0,1,0,1,0,0,0,0,0,0,0
+fressnapf,2173598,Nordheld Steuermann Huhn und Kartoffel 1 kg,27.78,16.11,3.67,7.78,1,0,1,0,0,0,0,0,0,0
+fressnapf,1657409,"WOLFSBLUT Adult VetLine Skin, Weißer Meeresfisch 2 kg",22.22,13.33,3.33,9.44,1,0,1,0,0,0,0,0,0,0
+fressnapf,1938816,"MjAMjAM Nassfutter Hund Adult Wellness, Haut & Fell Huhn 6x400 g",47.73,38.64,2.27,6.82,0,0,1,0,0,0,0,0,0,0
+fressnapf,2114269,Pro-Nutrition Protect Hund Dermato 2 kg,26.0,16.0,2.5,7.0,1,0,1,0,0,0,0,0,0,0
+fressnapf,1845475,"WOLFSBLUT Adult VetLine Skin, Weißer Meeresfisch 6x395g",50.0,30.0,2.5,15.0,0,0,1,0,0,0,0,0,0,0
+fressnapf,3959900,Pro-Nutrition Prestige Adult Healthy Skin (Getreidefrei),28.0,18.0,4.0,7.0,1,0,1,0,0,0,0,0,0,0
+fressnapf,4369816,WOOOF Welpen Getreidefrei 10 kg,30.77,16.48,3.3,6.81,1,0,1,0,0,0,0,0,0,0
+fressnapf,2598608,"Wildfang Nassfutter Lamm pur 6x4,8 kg",40.38,30.77,1.15,11.54,0,0,1,0,0,0,0,0,0,0
+fressnapf,4369800,WOOOF Kaltgepresst High Energy 14 kg,28.8,16.3,2.17,5.98,1,0,1,0,0,0,0,0,0,0
+fressnapf,1232317001,bosch Active 15 kg,27.17,17.39,2.72,7.17,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001492001,SELECT GOLD Complete Maxi Junior Huhn 12 kg,33.33,17.78,3.33,8.0,1,0,0,1,0,0,1,0,0,0
+fressnapf,1002985010,ROYAL CANIN Maxi Ageing 8+ 3 kg,30.0,18.89,2.0,6.89,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001718003,SELECT GOLD Sensitive Maxi Junior Lamm mit Lachs und Kartoffel 4 kg,28.89,15.56,3.33,8.89,1,0,0,1,0,0,0,0,0,0
+fressnapf,2639806,"MultiFit Trockenfutter Hund Senior Huhn und Reis 2,5 kg",22.22,10.0,3.89,6.11,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001718007,SELECT GOLD Sensitive Trockenfutter Hund Senior Medium Lamm und Reis 4 kg,25.56,13.33,3.33,6.11,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001469010,SELECT GOLD Complete Mini Junior Huhn 1 kg,33.33,22.22,3.33,8.33,1,0,0,1,0,0,1,0,0,0
+fressnapf,1001743008,SELECT GOLD Sensitive Trockenfutter Hund Mini Senior Lamm und Reis 1 kg,25.56,13.33,3.89,6.11,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001478006,SELECT GOLD Complete Medium Junior Huhn 4 kg,33.33,22.22,3.11,8.0,1,0,0,1,0,0,0,0,0,0
+fressnapf,1001743001,SELECT GOLD Trockenfutter Hund Sensitive Mini Junior Lamm mit Lachs und Kartoffel 1 kg,31.11,20.0,3.89,8.89,1,0,0,1,0,0,0,0,0,0
+fressnapf,1342698,Edgard & Cooper Senior Huhn & ASC Lachs 6x400g,45.45,22.73,3.64,9.09,0,0,0,1,0,0,0,0,0,0
+fressnapf,1297528,"EUKANUBA Trockenfutter für Hunde, rassespezifisch Deutscher Schäferhund Erwachsener 2x12 kg",26.14,14.77,1.93,7.5,1,0,0,1,0,0,0,0,0,0
+fressnapf,1002892011,ROYAL CANIN German Shepherd Puppy 3 kg,33.15,17.68,8.07,2.98,1,0,0,1,0,0,0,0,0,0
+fressnapf,1325147,"Hill's Science Plan Trockenfutter Hund, Medium Mature Adult, mit Huhn 14 kg",19.02,14.46,2.07,5.11,1,0,0,1,0,0,0,0,0,0
+fressnapf,1325154,"Hill's Science Plan Trockenfutter Hund, Light, Large Breed Adult, mit Huhn 14 kg",25.0,10.33,13.37,5.65,1,0,0,1,0,0,0,0,0,0
+fressnapf,1044296,ROYAL CANIN MAXI Starter 15kg,33.33,24.44,2.11,8.78,1,0,0,1,0,0,0,0,0,0
+fressnapf,4713392,WOOOF Krokant Lamm-Reis,26.09,15.22,3.04,8.04,1,0,0,0,0,0,1,0,0,0
+fressnapf,4713393,WOOOF Krokant Ente,25.0,14.13,2.5,6.3,1,0,0,0,0,0,1,0,0,0
+fressnapf,1766960,"Bellfor Trockenfutter für Hunde mit Insekten Landgut-Schmaus - 7,5 kg",24.44,13.33,6.11,7.22,1,0,0,0,0,0,0,1,0,0
+fressnapf,1766962,Bellfor Trockenfutter für Hunde mit Insekten Naturgut-Schmaus - 10 kg,24.18,13.19,4.4,6.81,1,0,0,0,0,0,0,1,0,0
+fressnapf,1951754,Wildfang ® Maxi Adult Trockenfutter mit Lachs und Forelle 2x2 kg,26.09,14.13,3.8,8.7,1,0,1,1,0,0,0,0,0,0
+fressnapf,1390798,Hill's Prescription Diet c/d Multicare mit Huhn 12x370 g,23.83,16.78,3.15,5.03,0,0,0,0,0,0,0,1,0,0
+fressnapf,1654745,"SELECT GOLD Medica Nassfutter Hund Adult Harnsteindiät, mit Huhn & Rind 6x400 g",29.17,27.08,2.92,9.17,0,0,0,0,0,0,0,1,0,0
+fressnapf,1651695,"SELECT GOLD Medica Nassfutter Hund Adult Nierendiät Anfangsphase, Huhn 6x400 g",23.91,19.57,3.04,5.22,0,0,0,0,0,0,0,1,0,0
+fressnapf,1657414,"WOLFSBLUT Adult VetLine Urinary, Huhn 2 kg",24.44,15.56,3.33,8.89,1,0,0,0,0,0,0,1,0,0
+fressnapf,1458697,"SELECT GOLD Medica Nierendiät Ente 2,5 kg",16.67,20.0,2.67,5.33,1,0,0,0,0,0,0,1,0,0
+fressnapf,1458698,"SELECT GOLD Medica Harnsteindiät Rind 2,5 kg",19.44,16.67,2.44,4.56,1,0,0,0,0,0,0,1,0,0
+fressnapf,1472911,"SELECT GOLD Medica Harnsteindiät kalorienreduziert mit Huhn 2,5 kg",22.22,10.56,6.67,7.22,1,0,0,0,0,0,0,1,0,0
+fressnapf,1897771,PREMIERE Best Meat Trockenfutter Hund Adult Light Geflügel 4 kg,32.22,8.33,5.56,8.33,1,0,0,0,1,0,0,0,0,0
+fressnapf,3959888,Pro-Nutrition Pure Life Adult Light / Sterilized Huhn 2 kg,28.0,11.0,8.0,6.0,1,0,0,0,1,0,0,0,0,0
+fressnapf,2431630,Pro-Nutrition Protect Hund Obésité 2 kg,29.0,9.0,12.0,7.0,1,0,0,0,1,0,0,0,0,0
+fressnapf,1771235,Milo & Mia Pferd & Pastinake 400 g,48.64,22.73,1.82,7.27,0,0,1,1,1,0,0,0,0,0
+fressnapf,1767002,"Bellfor Trockenfutter Landgut-Schmaus Mini mit Insekten - 2,5 Kg",31.11,20.0,6.67,9.11,1,0,0,0,0,0,0,1,0,0
+fressnapf,1382199,EUKANUBA Veterinary Diet Trockenfutter Hund Intestinal Adult 12 kg,25.56,11.11,1.56,8.33,1,1,0,0,0,0,0,0,0,0
+fressnapf,1654732,SELECT GOLD Medica Nassfutter Hund Adult Schonkost Pute mit Reis 10x150 g,44.29,23.33,0.95,10.0,0,1,0,0,0,0,0,0,0,0
+fressnapf,1651696,"SELECT GOLD Medica Nassfutter Hund Adult Schonkost fettreduziert, mit Huhn 6x400 g",40.91,12.73,2.27,11.36,0,1,0,0,0,0,0,0,0,0
+fressnapf,1771233,"Milo & Mia Kalb, Kürbis & Hirse 6x400 g",45.22,23.48,3.91,8.26,0,1,1,1,1,0,0,0,0,0
+fressnapf,1771234,Milo & Mia Lachs & Kartoffel 6x400 g,37.6,26.8,2.4,10.0,0,1,1,1,0,0,0,0,0,0
+fressnapf,3699384,Terra Canis Nassfutter Hund Diabetic Diät Huhn 6x400 g,36.8,32.4,6.0,5.2,0,0,0,0,0,0,0,1,0,0
+fressnapf,1832349,"Bellfor Trockenfutter für heranwachsende Hunde mit Insekten - Landgut-Schmaus Junior - 7,5 kg",32.22,20.56,6.67,9.11,1,0,0,0,0,0,0,1,0,0
+fressnapf,1302175,ROYAL CANIN Veterinary Satiety Weight Management Mousse 12x410g,47.06,11.76,11.76,5.88,0,0,0,0,1,0,0,0,0,0
+fressnapf,1376349,"Hill's Prescription Diet w/d Futter bei Diabetes, mit Huhn 10 kg",23.0,12.67,13.89,5.56,1,0,0,0,1,0,0,0,0,0
+fressnapf,1654741,"SELECT GOLD Medica Nassfutter Hund Adult Reduktion, Huhn & Kürbis 6x400 g",47.37,8.95,10.53,9.47,0,0,0,0,1,0,0,0,0,0
+fressnapf,1657406,"WOLFSBLUT Adult VetLine Weight Management, Truthahn 2 kg",24.44,8.89,7.78,8.89,1,0,0,0,1,0,0,0,0,0
+fressnapf,1458714,"SELECT GOLD Medica Reduktionsdiät Geflügel und Kartoffel 2,5 kg",32.22,11.11,12.78,7.78,1,0,0,0,1,0,0,0,0,0
+fressnapf,1458696,"SELECT GOLD Medica Reduktionsdiät Mini Geflügel 2,5 kg",32.22,10.56,13.33,7.78,1,0,0,0,1,0,0,0,0,0
+fressnapf,1808715,"WOLFSBLUT Adult VetLine Weight Management, Truthahn 6x395 g",52.27,15.91,11.36,9.55,0,0,0,0,1,0,0,0,0,0
+fressnapf,1773062,VetLife Farmina Obesity 6 x 300 g,45.83,7.92,7.92,10.0,0,0,0,0,1,0,0,0,0,0
+fressnapf,3699382,Terra Canis Nassfutter Hund Low Fat Diät Huhn 6x400 g,29.61,11.16,7.73,4.72,0,0,0,0,1,0,0,0,0,0
+fressnapf,1371632,Hill's Prescription Diet Kidney Care k/d Ragout mit Huhn und zugefügtem Gemüse 12x354 kg,16.23,24.12,3.46,4.39,0,0,0,0,0,0,0,1,0,0
+fressnapf,1396775,Hill's Prescription Diet k/d Ragout mit Huhn 24x156g,16.29,23.53,3.39,4.52,0,0,0,0,0,0,0,1,0,0
+fressnapf,1654738,"SELECT GOLD Medica Nassfutter Hund Adult Nierendiät, Huhn mit Rind 6x400 g",27.39,43.48,2.17,9.57,0,0,0,0,0,0,0,1,0,0
+fressnapf,1654735,SELECT GOLD Medica Nassfutter Hund Adult Nierendiät 10x150 g,27.39,43.48,2.17,9.57,0,0,0,0,0,0,0,1,0,0
+fressnapf,1657402,"WOLFSBLUT Adult VetLine Renal, Huhn 2 kg",20.0,8.89,3.33,7.78,1,0,0,0,0,0,0,1,0,0
+fressnapf,1808714,"WOLFSBLUT Adult VetLine Renal, Huhn 6x395 g",23.81,42.86,2.38,8.57,0,0,0,0,0,0,0,1,0,0
+fressnapf,3699109,Terra Canis Nassfutter Hund Low Protein Diät Kalb 6x400 g,23.59,48.21,4.1,3.59,0,0,0,0,0,0,0,1,0,0
+fressnapf,1678948,Fred & Felia FRED VET Low Protein (10x390g),23.0,17.84,2.35,6.57,0,0,0,0,0,0,0,1,0,0
+fressnapf,3699107,Terra Canis Nassfutter Hund Derma Diät Lamm 6x400 g,44.9,30.1,4.08,5.61,0,0,1,0,0,0,0,0,0,0
+fressnapf,1771240,"Milo & Mia Geflügel, Reis & Gemüse 24x400 g",37.6,26.8,2.4,10.0,0,0,1,1,0,0,0,0,0,0
+fressnapf,1373663,Hill's Prescription Diet Food Sensitivities z/d Original 12x370 g,19.6,15.6,4.8,4.8,0,0,1,0,0,0,0,0,0,0
+fressnapf,1654696,"SELECT GOLD Medica Nassfutter Hund Adult Gelenkdiät, mit Huhn 6x400 g",33.33,22.92,2.08,7.08,0,0,0,1,0,0,0,0,0,0
+fressnapf,1657412,"WOLFSBLUT Adult VetLine Joint Care, Truthahn 2 kg",24.44,16.67,3.89,8.33,1,0,0,1,0,0,0,0,0,0
+fressnapf,1845476,WOLFSBLUT Adult VetLine Joint Care Truthahn & Süßkartoffel 6x395 g,50.0,30.0,4.0,12.5,0,0,0,1,0,0,0,0,0,0
+fressnapf,1472914,"SELECT GOLD Medica Gelenkdiät Huhn 2,5 kg",27.47,13.19,4.4,7.14,1,0,0,1,0,0,0,0,0,0
+fressnapf,1378617,"Hill's Prescription Diet l/d Original 1,5 kg",18.56,24.33,2.67,5.78,1,0,0,0,0,0,0,0,0,1
+fressnapf,1651697,"SELECT GOLD Medica Nassfutter Hund Adult Herzdiät, mit Pute 6x400 g",35.71,23.81,2.38,8.57,0,0,0,0,0,0,0,0,0,1
+fressnapf,1310116,Hill's Prescription Diet Kidney Care k/d 12x370g,16.08,25.88,3.53,5.88,0,0,0,0,0,0,0,1,0,0
+fressnapf_ch,1408398,Hill's Prescription Diet Digestive Care i/d Sensitive mit Ei und Reis 4 kg,26.56,22.78,3.44,7.44,1,1,0,0,0,0,0,0,0,0
+fressnapf_ch,1938684,"SELECT GOLD Medica Nassfutter Hund Junior Schonkost, mit Pute 6x195 g",41.67,27.08,2.08,9.17,0,1,0,0,0,0,0,0,0,0
+fressnapf_ch,3699384,Terra Canis Nassfutter Hund Diabetic Diät Huhn 6x400 g,10.22,9.0,1.67,1.44,1,0,0,0,0,0,0,1,0,0
+fressnapf_ch,1472900,"SELECT GOLD Medica Nierendiät Mini mit Huhn 2,5 kg",19.78,19.78,2.2,4.95,1,0,0,0,0,0,0,1,0,0
+fressnapf_ch,3699109,Terra Canis Nassfutter Hund Low Protein Diät Kalb 6x400 g,5.11,10.44,0.89,0.78,1,0,0,0,0,0,0,1,0,0
+fressnapf_ch,1302167,ROYAL CANIN Veterinary RENAL Mousse 12x410g,15.88,26.47,2.94,5.0,0,0,0,0,0,0,0,1,0,0
+maxizoo_pl,1003112009,ROYAL CANIN Giant Junior 15 kg,34.25,17.68,1.44,8.18,1,1,0,1,0,0,0,0,0,0
+maxizoo_pl,1232366006,bosch Mini Adult Jagnięcina i ryż 3 kg,38.04,19.57,3.7,6.3,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1293308,Brit Premium by Nature Sensitive Lamb 3 kg,28.89,14.44,3.33,7.78,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1030325,ROYAL CANIN Dogue Allemand Dorosły 12 kg,25.0,27.17,2.61,7.17,1,1,0,1,0,0,0,0,0,0
+maxizoo_pl,1002584009,"ROYAL CANIN Jack Russel Terrier Junior 1,5 kg",35.36,19.89,8.4,1.55,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1322448,Brit Care Mini Grain Free Sensitive 2 kg,31.11,18.89,2.22,9.78,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1421398,Brit Care Dog Grain-free Sensitive 3 kg,27.78,15.56,3.33,9.44,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1421404,Brit Care Dog Sustainable Sensitive 3 kg,27.78,14.44,3.56,7.22,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1458711,"SELECT GOLD Medica Hipoalergiczna Konina 2,5 kg",25.56,16.67,4.22,7.0,1,1,0,0,0,0,0,0,0,0
+maxizoo_pl,1003016009,ROYAL CANIN Medium Puppy 4 kg,35.56,22.22,1.89,8.89,1,0,0,1,0,0,0,0,0,0
+maxizoo_pl,1942148,MjAMjAM Karma mokra dla psów Adult Kości i stawy Wołowina 6 x 400 g,47.76,44.9,1.22,5.71,0,0,0,1,0,0,0,0,0,0
+maxizoo_pl,1082912,ROYAL CANIN Cocker Puppy 3kg,35.36,19.89,8.51,1.99,1,0,1,0,0,0,0,0,0,0
+maxizoo_pl,1248860001,PREMIERE Sensitive karma sucha dla dorosłych psów Jagnięciną 4 kg,22.78,10.0,4.44,8.33,1,0,1,0,0,0,0,0,0,0
+maxizoo_pl,1792730,Hill's Prescription Diet k/d Kidney Care z wołowiną 12 x 370 g,15.77,24.23,2.73,5.77,0,0,0,0,0,0,0,1,0,0
+maxizoo_fr,1001743014,SELECT GOLD Sensitive aliments secs pour chien Mini Cheval au tapioca 1 kg,24.44,15.56,4.44,10.56,1,1,0,0,0,0,0,0,0,0
+maxizoo_fr,1001743021,SELECT GOLD Sensitive Croquettes Chien Adulte XS Cheval 1 kg,24.44,15.56,3.33,10.56,1,1,0,0,0,0,0,0,0,0
+maxizoo_fr,1311200,"Edgard & Cooper Croquettes Chien Senior Taille Moyenne Poulet et Saumon 2,5 kg",23.33,13.33,5.56,8.78,1,1,1,0,0,0,0,0,0,0
+maxizoo_fr,1356577,"Nature's Variety No Grain Mini Adulte poulet 1,5 kg",31.35,18.38,3.24,8.65,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,1356560,"Nature's Variety Healthy Grain Mini poulet 1,5 kg",31.39,18.4,3.25,8.12,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035039,"Nature's Variety Healthy Grains Adulte Mini Poissons Blancs 1,5kg",32.22,18.89,3.33,8.33,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035041,"Nature's Variety Healthy Grains Mini Adulte Dinde 1,5kg",31.35,18.38,3.24,8.11,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035046,"Nature's Variety No Grain Chiot Mini Saumon 1,5kg",36.67,21.11,3.33,7.78,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035032,Nature's Variety Healthy Grains Adulte Med/Max Dinde 3 kg,31.11,17.78,3.33,8.33,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035040,Nature's Variety No Grain Adulte Med/Max Poulet 3 kg,33.33,18.89,4.44,8.89,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035031,Nature's Variety No Grain Adulte Med/Max Saumon 3 kg,32.22,20.0,3.33,9.44,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,1651698,"SELECT GOLD Medica nourriture humide chien adulte diète contre les calculs urinaires d’urate & de cystine, au poulet 6x400 g",25.0,16.0,3.2,7.2,0,0,0,0,0,0,0,1,0,0
+maxizoo_fr,1311205,Edgard & Cooper Croquettes Chiot Moyenne Taille Poulet et canard 7 kg,31.11,17.78,3.33,8.22,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,2035035,Nature's Variety Healthy Grains Med/Max Poissons Blancs 10 kg,30.27,17.3,3.24,8.11,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,1311206,Edgard & Cooper Croquettes Chiot Grande Taille Poulet et canard 12 kg,31.11,17.78,3.33,8.22,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,1311202,Edgard & Cooper Croquettes Chien Senior Grande Taille 12kg,23.33,13.33,5.56,8.78,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,3548932,Edgard & Cooper Croquettes Chiot Petite Taille Canard Frais 3kg,31.11,17.78,3.33,8.22,1,0,1,0,0,0,0,0,0,0
+maxizoo_fr,1382197,EUKANUBA Veterinary Diet Restricted Calories 12 kg,31.11,8.33,8.33,8.56,1,0,0,0,1,0,0,0,0,0
+maxizoo_ie,1153222,ROYAL CANIN Veterinary Recovery Wet Dog Food 195 g,14.11,7.11,1.89,2.56,1,1,0,0,0,0,0,0,0,0
+petgo,uEpkONg,ロイヤルカナン CCN ミニユリナリーケア 健康な尿を維持したい犬用 2kg,27.93,15.64,3.91,8.6,1,0,0,0,0,0,0,1,0,0
+petgo,ulirYNx,メディコートアドバンス 尿石ケア pHサポート 1歳から 6kg,29.44,11.67,5.0,9.44,1,0,0,0,0,0,0,1,0,0
+petgo,QEYVPSY,メディコートアドバンス 尿石ケア pHサポート 11歳から 2.5kg,27.22,11.67,7.22,8.89,1,0,0,0,0,0,0,1,0,0
+petgo,ypXPanM,メディコートアドバンス 尿石ケア pHサポート １歳から 2.5kg,29.44,11.67,5.0,9.44,1,0,0,0,0,0,0,1,0,0
+petgo,xRxYpmm,メディコートアドバンス 腎臓の健康維持 7歳頃から 2.5kg,21.11,12.22,8.33,8.89,1,0,0,0,0,0,0,1,0,0
+petgo,vgUWTLe,【公認店】【送料無料】ニュートロ シュプレモ 超小型犬～小型犬用 体重管理用 3kg,31.11,13.89,4.44,11.67,1,0,0,0,1,0,0,0,0,0
+petgo,jmBOMyi,ニュートロ ナチュラルチョイス 減量用 超小型犬～小型犬用 成犬用 チキン&玄米 3kg,27.78,7.78,12.78,11.11,1,0,0,0,1,0,0,0,0,0
+petgo,IyrtgcH,【公認店】【送料無料】ニュートロ ナチュラルチョイス 減量用 全犬種用 成犬用 ラム＆玄米 2kg,25.56,7.78,12.78,10.0,1,0,0,0,1,0,0,0,0,0
+petgo,fOndxeb,サイエンスダイエット 減量サポート 中粒 1歳以上の成犬・高齢犬用/避妊・去勢後にも チキン 5kg,26.15,9.61,16.09,8.83,1,0,0,0,1,0,0,0,0,0
+petgo,BAWqnRq,サイエンスダイエット ライト 大型犬用 肥満傾向の成犬用 12kg,21.91,9.55,14.61,7.87,1,0,0,0,1,0,0,0,0,0
+petgo,vHefKft,セレクトバランス スリム チキン 小粒 成犬の体重管理用3kg,20.0,6.11,13.33,7.78,1,0,0,0,1,0,0,0,0,0
+petgo,xNNLRiK,サイエンスダイエット ライト 小粒 肥満傾向の成犬用 6.5kg,23.35,9.05,15.87,8.27,1,0,0,0,1,0,0,0,0,0
+petgo,zlpazwk,サイエンスダイエット アダルトライト 1～6歳 中粒 肥満傾向の成犬用 チキン 6.5kg,25.14,9.5,16.2,8.72,1,0,0,0,1,0,0,0,0,0
+petgo,rqmwaZQ,ロイヤルカナン CCN エクストラスモール ライトウェイトケア 減量したい犬用 1.5kg,26.82,11.17,8.04,6.59,1,0,0,0,1,0,0,0,0,0
+petgo,qdGMxlG,ユーカヌバ スモールフィットボディ 成犬用 体重管理用 小型犬用 1歳以上 2.7kg,29.67,8.79,3.63,7.25,1,0,0,0,1,0,0,0,0,0
+petgo,kHFsQOL,【公認店】【送料無料】ニュートロ シュプレモ 体重管理用 4kg,28.89,10.0,4.44,11.67,1,0,0,0,1,0,0,0,0,0
+petgo,OhknuKn,セレクトバランス スリム ラム 小粒 成犬の体重管理用3kg,20.56,6.11,8.89,8.89,1,0,0,0,1,0,0,0,0,0
+petgo,SJGkGws,サイエンスダイエット ライト 小型犬用 肥満傾向の成犬用 3kg,23.56,8.67,16.11,8.56,1,0,0,0,1,0,0,0,0,0
+petgo,URmbaJd,ソルビダ グレインフリー チキン 室内飼育体重管理用 1.8kg,26.67,10.0,5.0,10.56,1,0,0,0,1,0,0,0,0,0
+petgo,pojMQZW,サイエンスダイエット 減量サポート 超小粒 小型犬用 1.3kg,26.26,9.5,16.31,8.49,1,0,0,0,1,0,0,0,0,0
+petgo,mqOmuBq,ユーカヌバ ラージフィットボディ 成犬用 体重管理用 大型犬用 1歳以上 7.5kg,26.37,7.69,3.63,7.47,1,0,0,0,1,0,0,0,0,0
+petgo,VmWGlfm,サイエンスダイエット シニアライト 小粒 肥満傾向の高齢犬用 7歳以上 6.5kg×2個【まとめ買い】,16.76,8.83,15.87,8.16,1,0,0,0,1,0,0,0,0,0
+petgo,wfOXTyV,アイムス 成犬用 体重管理用 チキン 中粒 12kg【アウトレット】【賞味期限2027年1月7日】,23.86,9.66,4.55,9.09,1,0,0,0,1,0,0,0,0,0
+petgo,NndiuqX,アイムス 7歳以上用 体重管理用 チキン 小粒 5kg,26.67,8.33,4.44,8.89,1,0,0,0,1,0,0,0,0,0
+petgo,usWfIgj,ユーカヌバ ミディアムフィットボディ 成犬用 体重管理用 中型犬用 1歳以上 2.7kg,27.47,7.69,3.74,7.47,1,0,0,0,1,0,0,0,0,0
+petgo,sVewVuZ,ニュートロ ナチュラルチョイス 小型犬用 成犬用 生後8ヶ月以上 チキン＆玄米 3kg×4個【まとめ買い】,26.67,16.67,5.56,11.11,1,0,0,0,1,0,0,0,0,0
+petgo,zKRWORt,森乳 アレルラボ フィッシュ＆ポテト 体重調整用 800g,20.0,5.56,8.89,8.89,1,0,0,0,1,0,0,0,0,0
+petgo,VmCehiV,森乳 アレルラボ フィッシュ＆ポテト プラスライト 肥満・関節の健康に配慮 800g,28.89,6.67,16.11,8.67,1,0,0,1,1,0,0,0,0,0
+petgo,qCDEnjE,ニュートロ シュプレモ カロリーケア 成犬用 トレイ 100g×24個【まとめ買い】,35.29,29.41,4.12,20.59,0,0,0,0,1,0,0,0,0,0
+petgo,pPbjlMw,ニュートロ シュプレモ カロリーケア シニア犬用 トレイ 100g×24個【まとめ買い】,36.11,30.56,3.89,19.44,0,0,0,0,1,0,0,0,0,0
+petgo,lMJNxsl,ニュートロ シュプレモ カロリーケア チキン 成犬用 トレイ 100g×24個【まとめ買い】,33.33,30.0,6.67,23.33,0,0,0,0,1,0,0,0,0,0
+petgo,VGGOBAM,ニュートロ シュプレモ カロリーケア チキン＆サーモン入り 成犬用 トレイ 100g×24個【まとめ買い】,34.37,28.12,4.37,18.75,0,0,0,0,1,0,0,0,0,0
+petgo,XdpGVaM,ニュートロ シュプレモ カロリーケア ターキー 成犬用 トレイ 100g×24個【まとめ買い】,33.33,26.67,4.67,20.0,0,0,0,0,1,0,0,0,0,0
+petgo,cLklrHw,ニュートロ シュプレモ カロリーケア 子犬用 トレイ 100g×24個【まとめ買い】,36.84,28.95,3.68,15.79,0,0,0,0,1,0,0,0,0,0
+petgo,RAFszPA,アニウェル ローカロリー 150g×24個【まとめ買い】,58.33,4.17,8.33,10.0,0,0,0,0,1,0,0,0,0,0
+petgo,lnAZtny,サイエンスダイエット 小型犬用 減量サポート 1歳以上 チキン味 ムース 200g×12個【まとめ買い】,22.11,5.26,34.21,12.63,0,0,0,0,1,0,0,0,0,0
+petgo,BNYfMHY,森乳 アレルラボ フィッシュ＆ポテト プラス 関節の健康に配慮 800g,28.89,11.11,6.67,9.44,1,0,0,1,0,0,0,0,0,0
+petgo,JcSuxaR,ベッツワンベテリナリー 犬用 消化器ケア 低脂肪 チキン 小粒 3kg,24.44,7.78,2.78,7.78,1,1,0,0,0,0,0,0,0,0
+petgo,dikOuHx,ヒルズ 食事療法食 犬用 w/d ダブリューディー 消化・体重・糖尿病の管理 ドライ 小粒 3kg,20.0,10.56,16.11,6.67,1,1,0,0,1,0,0,1,0,0
+petgo,DyKrvhf,ヒルズ 食事療法食 犬用 z/d ゼットディー 食物アレルギーケア ドライ 小粒 3kg,17.22,12.67,9.89,8.67,1,1,1,0,0,0,0,0,0,0
+petgo,oxihyQj,ヒルズ 食事療法食 犬用 i/d アイディー ローファット 消化ケア ドライ 3kg,23.8,6.37,5.81,8.83,1,1,0,0,0,0,0,0,0,0
+petgo,WmmkDDf,ヒルズ 食事療法食 犬用 i/d アイディー コンフォート 消化ケア ドライ 小粒 3kg,23.91,6.37,5.25,8.83,1,1,0,0,0,0,0,0,0,0
+petgo,ydYSjqY,ベッツワンベテリナリー 犬用 消化器ケア 高繊維 チキン 小粒 3kg,26.67,14.44,12.22,8.89,1,1,0,0,0,0,0,0,0,0
+petgo,MnCtWVK,ベッツワンベテリナリー 犬用 食物アレルギーケア リミテッドプロテイン ダック＆タピオカ 小粒 3kg,21.74,9.78,5.43,7.61,1,1,1,0,0,0,0,0,0,0
+petgo,gckQsOf,ベッツワンベテリナリー 犬用 食物アレルギーケア アミノ酸オリゴペプチド 小粒 3kg,19.57,17.39,2.17,7.61,1,1,1,0,0,0,0,0,0,0
+petgo,nMwliVR,ベッツワンベテリナリー 犬用 食物アレルギーケア 加水分解プロテイン ライト 小粒 3kg,23.91,11.96,3.26,7.61,1,1,1,0,0,0,0,0,0,0
+petgo,DGpaROm,ベッツワンベテリナリー 犬用 食物アレルギーケア 加水分解プロテイン 小粒 3kg,20.65,19.57,2.17,7.61,1,1,1,0,0,0,0,0,0,0
+petgo,EvBwmjj,ヒルズ 食事療法食 犬用 d/d サーモン＆ポテト 食物アレルギーケア ドライ 3kg,15.56,13.33,6.67,8.89,1,1,1,0,0,0,0,0,0,0
+petgo,UFXVMCz,ベッツセレクション 犬用 消化器ケア 1.8kg(600g×3袋),22.22,10.56,3.33,8.89,1,1,0,0,0,0,0,0,0,0
+petgo,OFfIRQx,ヒルズ 食事療法食 犬用 i/d アイディー パピー 消化ケア ドライ 500g,28.6,16.42,4.92,10.17,1,1,0,0,0,0,0,0,0,0
+petgo,lQDuEVg,アレヴァケア 食事療法食 犬用 消化器ケア低脂肪 2kg,27.47,9.89,1.54,8.79,1,1,0,0,0,0,0,0,0,0
+petgo,UPgxcfP,ベッツウェル 食事療法食 犬用 消化器ケア 低脂肪 1kg,22.22,5.56,3.11,10.0,1,1,0,0,0,0,0,0,0,0
+petgo,JLEorvB,ヒルズ 食事療法食 犬用 i/d Low Fat 消化ケア チキン＆野菜入りシチュー缶 156g×24,19.44,5.56,8.33,13.89,0,1,0,0,0,0,0,0,0,0
+petgo,ZjzdyJX,ヒルズ 食事療法食 犬用 i/d 消化ケア チキン＆野菜入りシチュー缶 156g×24,18.75,6.25,6.25,15.62,0,1,0,0,0,0,0,0,0,0
+petgo,MYBWTFB,スペシフィック 犬用 CIW 消化器アシスト ウェット 100g×7,20.15,7.33,5.13,16.85,0,1,0,0,0,0,0,0,0,0
+petgo,YlHooqI,ヒルズ 食事療法食 犬用 i/d アイディー ローファット 消化ケア 缶 360g×12,18.18,0.45,9.09,11.36,0,1,0,0,0,0,0,0,0,0
+petgo,nStjjPA,ヒルズ 食事療法食 犬用 i/d アイディー 消化ケア 缶 360g×12,20.45,9.09,9.09,13.64,0,1,0,0,0,0,0,0,0,0
+petgo,brUnQze,ハッピードッグ 食事療法食 犬用 VET インテスティナル (消化器ケア) ウェット缶 400g×6【まとめ買い】,32.0,19.2,3.0,6.0,0,1,0,0,0,0,0,0,0,0
+petgo,TljWNTy,ベッツワンベテリナリー 犬用 pHケアライト チキン 小粒 3kg,20.0,10.0,8.89,8.33,1,0,0,0,0,0,0,1,0,0
+petgo,yIubpUf,ベッツワンベテリナリー 犬用 pHケア チキン 小粒 3kg,20.0,16.67,3.89,8.33,1,0,0,0,0,0,0,1,0,0
+petgo,obRbecz,ヒルズ 食事療法食 犬用 c/d シーディー マルチケア 尿ケア ドライ 小粒 3kg,21.1,16.7,2.0,4.8,1,0,0,0,0,0,0,1,0,0
+petgo,LdTWCqX,ヒルズ 食事療法食 犬用 c/d シーディー マルチケア+メタボリックス 尿ケア+体重管理 ドライ 小粒 3kg,26.4,9.55,17.98,7.3,1,0,0,0,1,0,0,1,0,0
+petgo,lHgbKbK,スペシフィック 犬用 CCD pHアシスト ドライ 2kg,20.42,18.44,3.72,7.33,1,0,0,0,0,0,0,1,0,0
+petgo,vUlaIUN,ベッツワンベテリナリー 犬用 pHケア チキン ウェット パウチ 100g×24,15.38,26.92,15.38,11.54,0,0,0,0,0,0,0,1,0,0
+petgo,HbREbqC,ヒルズ 食事療法食 犬用 c/d シーディー マルチケア 尿ケア 缶 370g×12,22.73,13.64,9.09,13.64,0,0,0,0,0,0,0,1,0,0
+petgo,jZRuWTd,ベッツワンベテリナリー 犬用 腎臓ケア 小粒 3kg,15.56,20.0,3.33,4.44,1,0,0,0,0,0,0,1,0,0
+petgo,JohKJHx,ヒルズ 食事療法食 犬用 k/d ケーディー 腎臓ケア ドライ 1kg,12.67,20.0,3.56,7.67,1,0,0,0,0,0,0,1,0,0
+petgo,MDKRlPA,スペシフィック 犬用 CKD 腎心肝アシスト ドライ 7kg,13.15,14.7,4.59,5.52,1,0,0,0,0,0,0,1,0,1
+petgo,PvXyYvg,ベッツウェル 食事療法食 犬用 腎臓ケア 3kg,13.33,17.78,3.78,7.22,1,0,0,0,0,0,0,1,0,0
+petgo,FKRPQhX,アレヴァケア 食事療法食 犬用 腎臓アンチオキシ 2kg,19.78,18.68,1.65,7.14,1,0,0,0,0,0,0,1,0,0
+petgo,qNDCnMz,ヒルズ 食事療法食 犬用 k/d ケーディー 腎臓ケア チキン＆野菜入りシチュー缶 156g,11.76,20.59,11.76,11.76,0,0,0,0,0,0,0,1,0,0
+petgo,HeeFJNl,スペシフィック 犬用 CKW 腎心肝アシスト ウェット 100g×7,10.5,7.98,8.4,12.18,0,0,0,0,0,0,0,1,0,1
+petgo,YgbCoAo,スペシフィック 犬用 CKW 腎心肝アシスト ウェット 300g×5,10.5,7.98,8.4,12.18,0,0,0,0,0,0,0,1,0,1
+petgo,FUjaTEi,ヒルズ 食事療法食 犬用 k/d ケーディー 腎臓ケア 缶 370g×12,8.7,19.57,13.04,10.87,0,0,0,0,0,0,0,1,0,0
+petgo,ECjnwVX,ベッツワンベテリナリー 犬用 肥満ケア チキン 小粒 3kg,31.11,9.44,20.56,7.22,1,0,0,0,1,0,0,0,0,0
+petgo,KSLbZuG,ヒルズ 食事療法食 犬用 メタボリックス 減量＆体重管理 ドライ 小粒 3kg,25.33,9.56,16.89,8.78,1,0,0,0,1,0,0,0,0,0
+petgo,CrbvYMs,森乳サンワールド クリニカルダイエット 脂質マネジメント 1.2kg,28.89,6.67,16.11,7.78,1,0,0,0,1,0,0,0,0,0
+petgo,KQmIBGl,スペシフィック 犬用 CRD‐1 減量アシスト1 ドライ 6kg,29.5,4.53,17.13,7.29,1,0,0,0,1,0,0,0,0,0
+petgo,qDyPRQK,アレヴァケア 食事療法食 犬用 体重糖質ケア 2kg,41.76,9.89,10.99,9.56,1,0,0,0,1,0,0,0,0,0
+petgo,SPMhnCC,ベッツウェル 食事療法食 犬用 肥満ケア 1kg,31.11,5.56,20.0,11.11,1,0,0,0,1,0,0,0,0,0
+petgo,glrTFCf,スペシフィック 犬用 CRW‐1 減量アシスト1 ウェット 300g×5,30.54,2.99,35.63,12.57,0,0,0,0,1,0,0,0,0,0
+petgo,AvkagHH,ヒルズ 犬用 メタボリックス チキン＆野菜入りシチュー 缶 156g×24,31.25,12.5,25.0,18.75,0,0,0,0,1,0,0,0,0,0
+petgo,zEZYzjG,ベッツワンベテリナリー 犬用 スキンケア チキン 小粒 3kg,27.78,15.56,3.89,8.89,1,0,1,0,0,0,0,0,0,0
+petgo,osmQVhb,森乳サンワールド クリニカルダイエット アレルギーマネジメント 子犬・成犬用 3.5kg,24.44,13.33,4.44,8.89,1,0,1,0,0,0,0,0,0,0
+petgo,SMYTvdm,森乳サンワールド クリニカルダイエット アレルギーマネジメント ライト＆シニア 3.5kg,20.0,8.89,5.0,8.33,1,0,1,0,0,0,0,0,0,0
+petgo,vNgnBwp,アレヴァケア 食事療法食 犬用 アレルゲンコントロール加水分解タンパク 2kg,25.27,16.48,1.65,7.69,1,0,1,0,0,0,0,0,0,0
+petgo,WGWtPHf,ベッツウェル 食事療法食 犬用 食物アレルギーケア フィッシュ＆ポテト 1kg,20.0,7.78,6.11,10.33,1,0,1,0,0,0,0,0,0,0
+petgo,jlIdyXI,ベッツウェル 食事療法食 犬用 皮膚ケア 1kg,22.22,13.33,3.33,9.44,1,0,1,0,0,0,0,0,0,0
+petgo,YnYqVYQ,スペシフィック 犬用 CDW 皮膚アシスト ウェット 100g×7,18.98,9.83,6.78,12.88,0,0,1,0,0,0,0,0,0,0

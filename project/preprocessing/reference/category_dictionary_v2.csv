@@ -1,0 +1,85 @@
+source,raw_label,standard_category,model_label
+danawa,소화·장건강,digestive,is_digestive
+danawa,피부·모질개선,skin_coat,is_skin_coat
+danawa,관절·뼈건강,joint_bone,is_joint_bone
+danawa,체중관리,weight_management,is_weight_management
+danawa,면역력강화,immune,is_immune
+danawa,눈건강·눈물,vision,is_vision
+danawa,치석예방·제거,dental_oral,is_dental_oral
+danawa,심장건강,heart,is_heart
+danawa,신장·요로건강,renal_urinary,is_renal_urinary
+danawa,임신·수유,reproduction,
+danawa,스트레스완화·심신안정,stress,
+danawa,간건강,liver,
+danawa,영양보충,nutrition_supplement,
+danawa,중성화관리,neutered,
+danawa,알러지예방,hypoallergenic,
+danawa,항산화효과,antioxidant,
+zooplus,Stomach & digestive care,digestive,is_digestive
+zooplus,"Hair-, fur- & skin care",skin_coat,is_skin_coat
+zooplus,Joints & bone care,joint_bone,is_joint_bone
+zooplus,Weight management,weight_management,is_weight_management
+zooplus,Immune system,immune,is_immune
+zooplus,Dental care & hygiene,dental_oral,is_dental_oral
+zooplus,Renal care,renal_urinary,is_renal_urinary
+zooplus,Urinary care,renal_urinary,is_renal_urinary
+zooplus,Heart care,heart,is_heart
+zooplus,Sensitive,sensitive,
+zooplus,Hypoallergenic,hypoallergenic,
+zooplus,Performance,performance,
+zooplus,Sterilised,neutered,
+zooplus,Diabetic,diabetic,
+zooplus,Senility,senior,
+zooplus,Stress,stress,
+zooplus,Appetite support,appetite,
+zooplus,Liver care,liver,
+zooplus,Brain health,brain,
+zooplus,Outdoor,performance,
+zooplus,Vitamin deficiency,nutrition_supplement,
+zooplus,Breeding & growth,reproduction,
+zooplus,Hormonal support,hormonal,
+zooplus,Reproduction & nursing,reproduction,
+zooplus,Cancer,cancer,
+zooplus,Pain relief,pain,
+petsathome,소화기,digestive,is_digestive
+petsathome,피부,skin_coat,is_skin_coat
+petsathome,관절,joint_bone,is_joint_bone
+petsathome,체중,weight_management,is_weight_management
+petsathome,치아,dental_oral,is_dental_oral
+petsathome,비뇨기,renal_urinary,is_renal_urinary
+petsathome,신장,renal_urinary,is_renal_urinary
+petsathome,심장,heart,is_heart
+petsathome,저알러지,hypoallergenic,
+petsathome,회복,recovery,
+petsathome,간,liver,
+petsathome,당뇨,diabetic,
+petsathome,인지,brain,
+petsmart,Digestive Care,digestive,is_digestive
+petsmart,Sensitive Stomach,digestive,is_digestive
+petsmart,Gastrointestinal,digestive,is_digestive
+petsmart,Skin & Coat,skin_coat,is_skin_coat
+petsmart,Sensitive Skin,skin_coat,is_skin_coat
+petsmart,Shiny Coat,skin_coat,is_skin_coat
+petsmart,Hip & Joint,joint_bone,is_joint_bone
+petsmart,Mobility,joint_bone,is_joint_bone
+petsmart,Bone Development,joint_bone,is_joint_bone
+petsmart,Weight Control,weight_management,is_weight_management
+petsmart,Immune Support,immune,is_immune
+petsmart,Dental,dental_oral,is_dental_oral
+petsmart,Eye Health,vision,is_vision
+petsmart,Eye Care,vision,is_vision
+petsmart,Vision,vision,is_vision
+petsmart,Heart Health,heart,is_heart
+petsmart,Cardiac,heart,is_heart
+petsmart,General Health,general,
+petsmart,Muscle Tone,performance,
+petsmart,Energy,performance,
+petsmart,Active,performance,
+petsmart,Brain Health,brain,
+petsmart,Brain Development,brain,
+petsmart,Allergy,hypoallergenic,
+petsmart,Allergies,hypoallergenic,
+petsmart,Aging,senior,
+petsmart,Odor Control,odor,
+petsmart,Appetite Stimulator,appetite,
+petsmart,Weaning,reproduction,

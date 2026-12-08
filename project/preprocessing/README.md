@@ -16,13 +16,12 @@
 | `output/` | 작업별 결과, 최종 데이터, 제외 목록, 품질 점검, Hadoop 실행 로그 |
 | `docs/` | 결과 보고 페이지(HTML), Hadoop 실행 화면 캡처 |
 | `docs/이전_버전/` | 작업 3개·최종 2,243건이던 이전 버전의 보고서와 시뮬레이션. 기록용으로만 남김 |
-| `build_dataset.py`, `export_training_input.py`, `schema.py` | Hadoop 이전에 쓰던 통합 스크립트 (`data/03_processed/` 생성) |
 
 ## 처리 순서
 
 | 단계 | 스크립트 | 결과 |
 |---|---|---|
-| 준비: CSV → JSONL | `scripts/prepare_input.py` (`data/01_raw/`의 CSV 4개를 읽음) | `input/00_gold_raw.jsonl` 8,454줄 |
+| 준비: CSV → JSONL | `scripts/prepare_input.py` (`raw_data/`의 CSV 4개를 읽음) | `input/00_gold_raw.jsonl` 8,454줄 |
 | 작업 1 표준화 | `scripts/standardize.py` | `output/01_standardized.jsonl` |
 | 작업 2 수분 보정·건물기준·라벨·판정 | `scripts/nutrition_label.py` | `output/02_preprocessed.jsonl` |
 | 작업 3 용량만 다른 같은 상품 정리 | `scripts/dedup_variants.py` | `output/03_dedup.jsonl` |

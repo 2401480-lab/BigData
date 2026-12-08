@@ -48,8 +48,8 @@
   },
   "feed_form": {
     "1": 1161,
-    "0": 380,
-    "": 5
+    "": 5,
+    "0": 380
   },
   "moisture_imputed_gold_rows": 392,
   "x_stats": {
@@ -74,5 +74,5 @@
       "max": 27.27
     }
   },
-  "sha256": "04e3ffe8562ec860973c20f597b64b009767a9f956add271a303eabb69ec8c91"
+  "sha256": "b3a937422b15ee7b5f670876a1b1642e36fe3f4007a34972be6350f44e9f8cda"
 }

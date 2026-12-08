@@ -24,7 +24,7 @@ from sklearn.metrics import (average_precision_score, f1_score, precision_recall
 from sklearn.model_selection import StratifiedGroupKFold
 
 PROJECT = Path(__file__).resolve().parents[1]
-DATA_PATH = PROJECT / "data/04_model_input/model_dataset.csv"
+DATA_PATH = PROJECT / "preprocessing/output/model_dataset.csv"  # Hadoop 전처리 결과 (1,546건)
 RESULT_DIR = PROJECT / "result"
 
 X_COLS = ["건물기준_조단백_pct", "건물기준_조지방_pct", "건물기준_조섬유_pct", "건물기준_조회분_pct"]
@@ -36,8 +36,9 @@ N_INNER = 5
 
 
 def load_data():
-    """입력 데이터와 같은 배합 그룹 번호를 돌려준다."""
+    """입력 데이터와 같은 배합 그룹 번호를 돌려준다. 사료형태가 빈칸인 5건은 빼고 1,541건을 쓴다."""
     df = pd.read_csv(DATA_PATH, encoding="utf-8-sig", dtype={"상품ID": str})
+    df = df[df["사료형태"].notna()].astype({"사료형태": int}).reset_index(drop=True)
     assert df[X_COLS].notna().all().all(), "성분 결측이 남아 있다"
     profile = df[X_COLS].round(1).astype(str).agg("|".join, axis=1)
     groups = pd.factorize(profile)[0]

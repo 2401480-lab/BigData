@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / 'data' / '01_raw'  # project/data/01_raw
+SOURCE = ROOT.parent / 'raw_data'  # project/raw_data
 FILES = {'danawa': 'danawa_dogfood.csv', 'zooplus': 'zooplus_dog_food.csv', 'petsathome': 'petsathome_dog_food.csv', 'petsmart': 'petsmart_dryfood_product.csv'}
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
